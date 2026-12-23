@@ -7,7 +7,7 @@ import prettier from 'eslint-config-prettier';
 import { defineConfig, globalIgnores } from 'eslint/config';
 
 export default defineConfig([
-  globalIgnores(['dist', 'sdd', 'scraper/raw']),
+  globalIgnores(['dist', 'scraper/raw']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
