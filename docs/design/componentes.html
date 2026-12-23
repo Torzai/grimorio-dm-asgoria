@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Componentes · Grimorio · Maqueta</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="fuentes.css" />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="componentes.css" />
+    <script src="demo.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <main class="docs" id="main">
+      <header class="page-head">
+        <a class="btn btn--ghost" href="index.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>Referencia de diseño</a>
+        <h1 class="h1">Componentes</h1>
+        <p class="meta">Cada componente con sus estados, en los dos temas a la vez. Los estados forzados (hover, foco, activo) usan las clases <code>.is-*</code> solo en esta página; el resto responde de verdad al ratón y al teclado.</p>
+        <div class="cluster"><button type="button" class="btn btn--secondary" data-theme-toggle aria-label="Cambiar de tema"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg>Tema de la página</button></div>
+      </header>
+      <div class="specimen-pair">
+        <section class="specimen stack stack--lg" data-theme="dark" aria-labelledby="tema-oscuro"><h2 class="h2" id="tema-oscuro">Tema oscuro</h2>
+          <section class="docs-section" aria-labelledby="btn-o">
+            <h3 class="h3" id="btn-o">Botón</h3>
+            <p class="meta">Primario (una acción principal por pantalla), secundario, fantasma, peligro y solo icono. Todos ≥ 44 × 44.</p>
+            <div class="cluster">
+              <button type="button" class="btn btn--primary">Guardar</button>
+              <button type="button" class="btn btn--primary is-hover">Hover</button>
+              <button type="button" class="btn btn--primary is-focus">Foco</button>
+              <button type="button" class="btn btn--primary is-active">Activo</button>
+              <button type="button" class="btn btn--primary" disabled>Deshabilitado</button>
+            </div>
+            <div class="cluster">
+              <button type="button" class="btn btn--secondary"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg>Editar</button>
+              <button type="button" class="btn btn--secondary is-hover">Hover</button>
+              <button type="button" class="btn btn--secondary is-focus">Foco</button>
+              <button type="button" class="btn btn--secondary" disabled>Deshabilitado</button>
+            </div>
+            <div class="cluster">
+              <button type="button" class="btn btn--ghost">Cancelar</button>
+              <button type="button" class="btn btn--ghost is-hover">Hover</button>
+              <button type="button" class="btn btn--ghost is-focus">Foco</button>
+              <button type="button" class="btn btn--ghost" disabled>Deshabilitado</button>
+            </div>
+            <div class="cluster">
+              <button type="button" class="btn btn--danger"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Borrar personaje</button>
+              <button type="button" class="btn btn--danger is-hover">Hover</button>
+              <button type="button" class="btn btn--danger is-focus">Foco</button>
+              <button type="button" class="btn btn--danger" disabled>Deshabilitado</button>
+            </div>
+            <div class="cluster">
+              <button type="button" class="btn btn--ghost btn--icon" aria-label="Buscar"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+              <button type="button" class="btn btn--secondary btn--icon" aria-label="Editar"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg></button>
+              <button type="button" class="btn btn--ghost btn--icon is-hover" aria-label="Cerrar (hover)"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+              <button type="button" class="btn btn--ghost btn--icon is-focus" aria-label="Más opciones (foco)"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></button>
+              <button type="button" class="btn btn--ghost btn--icon" aria-label="Borrar (deshabilitado)" disabled><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg></button>
+              <button type="button" class="btn btn--discord"><svg class="icon" aria-hidden="true"><use href="#i-discord"/></svg>Entrar con Discord</button>
+            </div>
+          </section>
+
+          <section class="docs-section" aria-labelledby="chip-o">
+            <h3 class="h3" id="chip-o">Chip y filtro</h3>
+            <p class="meta">Filtro conmutable (<code>aria-pressed</code>): se marca con check, borde y color, no solo color. Etiqueta (<code>.tag</code>) para datos no pulsables.</p>
+            <div class="chip-row" role="group" aria-label="Tipo de entrada">
+              <button type="button" class="chip" aria-pressed="true"><svg class="icon icon--sm chip__check" aria-hidden="true"><use href="#i-check"/></svg>NPC <span class="chip__count">27</span></button>
+              <button type="button" class="chip" aria-pressed="false"><svg class="icon icon--sm chip__check" aria-hidden="true"><use href="#i-check"/></svg>Lore <span class="chip__count">3</span></button>
+              <button type="button" class="chip is-hover" aria-pressed="false"><svg class="icon icon--sm chip__check" aria-hidden="true"><use href="#i-check"/></svg>Hover</button>
+              <button type="button" class="chip is-focus" aria-pressed="false"><svg class="icon icon--sm chip__check" aria-hidden="true"><use href="#i-check"/></svg>Foco</button>
+              <button type="button" class="chip" aria-pressed="false" disabled>Manuales <span class="chip__count">0</span></button>
+            </div>
+            <div class="cluster"><span class="tag"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"/></svg>Gadélica</span><span class="tag"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-flag"/></svg>Casa Lancet</span><span class="tag">importado</span></div>
+          </section>
+
+          <section class="docs-section" aria-labelledby="tabs-o">
+            <h3 class="h3" id="tabs-o">Pestañas</h3>
+            <div class="tabs" role="tablist" aria-label="Secciones de la clase">
+              <button type="button" class="tab" role="tab" aria-selected="true">Progresión</button>
+              <button type="button" class="tab is-hover" role="tab" aria-selected="false" tabindex="-1">Hover</button>
+              <button type="button" class="tab is-focus" role="tab" aria-selected="false" tabindex="-1">Foco</button>
+              <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" disabled>Conjuros</button>
+            </div>
+          </section>
+
+          <section class="docs-section" aria-labelledby="field-o">
+            <h3 class="h3" id="field-o">Campo, select y buscador</h3>
+            <div class="grid-auto">
+              <div class="field">
+                <label class="field__label" for="n-o">Nombre del personaje</label>
+                <input class="input" id="n-o" value="Ylva Hrafnsdóttir" />
+                <p class="field__hint">Como aparece en el juego.</p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="h-o">Hover</label>
+                <input class="input is-hover" id="h-o" placeholder="Nombre de la receta" />
+              </div>
+              <div class="field">
+                <label class="field__label" for="f-o">Foco</label>
+                <input class="input is-focus" id="f-o" value="Tinta sulf" />
+              </div>
+              <div class="field">
+                <label class="field__label" for="e-o">Nivel del alta</label>
+                <input class="input num" id="e-o" value="41" aria-invalid="true" aria-describedby="e-o-err" inputmode="numeric" />
+                <p class="field__error" id="e-o-err"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-alert-circle"/></svg>El nivel máximo es 40.</p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="d-o">Deshabilitado</label>
+                <input class="input" id="d-o" value="Humano" disabled />
+              </div>
+              <div class="field">
+                <label class="field__label" for="s-o">Clase</label>
+                <div class="select-wrap">
+                  <select class="select" id="s-o"><option>Hechicero</option><option>Clérigo</option><option>Guerrero</option><option>Explorador</option><option>Druida</option></select>
+                  <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="q-o">Buscar en los manuales</label>
+                <div class="search">
+                  <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+                  <input class="input" id="q-o" type="search" placeholder="Dote, clase, conjuro…" value="Soltura" />
+                  <button type="button" class="btn btn--ghost btn--icon search__clear" aria-label="Borrar búsqueda"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="docs-section" aria-labelledby="list-o">
+            <h3 class="h3" id="list-o">Lista</h3>
+            <p class="meta">En listas y en la palette solo se marca lo <strong>público</strong>: lo normal en el Grimorio es «Solo DM» (785 de 786) y se anuncia solo a lectores de pantalla. El sello «Solo DM» se ve en la ficha.</p>
+            <ul class="list" role="list">
+              <li><a class="list-item" href="#"><svg class="icon list-item__icon" aria-hidden="true"><use href="#i-mask"/></svg><span class="list-item__body"><span class="list-item__title">Lady Edith Lancet</span><span class="list-item__meta">NPC · Gadélica · Casa Lancet</span></span><span class="list-item__trail"><span class="visually-hidden">Solo DM</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></a></li>
+              <li><a class="list-item is-hover" href="#"><svg class="icon list-item__icon" aria-hidden="true"><use href="#i-map"/></svg><span class="list-item__body"><span class="list-item__title">Situación de Loren (hover)</span><span class="list-item__meta">Situación por regiones · Loren</span></span><span class="list-item__trail"><span class="vis vis--public"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>Pública</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></a></li>
+              <li><a class="list-item is-active" href="#" aria-current="page"><svg class="icon list-item__icon" aria-hidden="true"><use href="#i-scroll"/></svg><span class="list-item__body"><span class="list-item__title">Casas nobles e instituciones (actual)</span><span class="list-item__meta">Lore · Gadélica</span></span><span class="list-item__trail"><span class="visually-hidden">Solo DM</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></a></li>
+              <li><a class="list-item is-focus" href="#"><svg class="icon list-item__icon" aria-hidden="true"><use href="#i-feather"/></svg><span class="list-item__body"><span class="list-item__title">Aedan de Valmont (foco)</span><span class="list-item__meta">PJ del foro · Humano · Hechicero · activo</span></span><span class="list-item__trail"><span class="visually-hidden">Solo DM</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></a></li>
+            </ul>
+          </section>
+
+          <section class="docs-section" aria-labelledby="card-o">
+            <h3 class="h3" id="card-o">Tarjeta</h3>
+            <div class="grid-auto">
+              <section class="card">
+                <div class="card__head"><svg class="icon" aria-hidden="true"><use href="#i-hammer"/></svg><h4 class="card__title">Encantamiento</h4></div>
+                <p class="meta">Pergaminos, tintas, círculos mágicos, runas, transmutaciones y piedras de encantamiento.</p>
+                <div class="cluster"><button type="button" class="btn btn--secondary">¿Qué puedo fabricar?</button></div>
+              </section>
+              <a class="card is-hover" href="#">
+                <div class="card__head"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span class="card__title">Hechicero (tarjeta enlace, hover)</span></div>
+                <p class="meta">Lanzador arcano espontáneo · d4 · Carisma</p>
+                <div class="cluster"><span class="layer layer--base"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg>Base</span></div>
+              </a>
+            </div>
+          </section>
+
+          <section class="docs-section" aria-labelledby="table-o">
+            <h3 class="h3" id="table-o">Tabla densa</h3>
+            <p class="meta">Filas de 36 de alto para leer; lo pulsable dentro (<code>.row-link</code>) mantiene 44. Cifras tabulares.</p>
+            <div class="table-wrap">
+              <table class="table table--dense">
+                <caption>Inscripción de pergaminos</caption>
+                <thead><tr><th scope="col">Receta</th><th scope="col" class="num">Nivel</th><th scope="col" class="num">CD</th><th scope="col">Capa</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row"><a class="row-link" href="#">Rollo de pergamino en blanco</a></th><td class="num">1</td><td class="num">14</td><td><span class="layer layer--base"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg>Base</span></td></tr>
+                  <tr class="is-hover"><th scope="row"><a class="row-link" href="#">Tinta ferrogálica refinada</a></th><td class="num">2</td><td class="num">15</td><td><span class="layer layer--asgoria"><svg class="icon" aria-hidden="true"><use href="#i-ansuz"/></svg>Asgoria</span></td></tr>
+                  <tr><th scope="row"><a class="row-link" href="#">Tinta elemental</a></th><td class="num">4</td><td class="num">18</td><td><span class="layer layer--manual"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg>Ajuste manual</span></td></tr>
+                  <tr class="is-flagged"><th scope="row"><a class="row-link" href="#">Círculo mágico: Gungnirsmerki</a></th><td class="num">6</td><td class="num">22</td><td><span class="layer layer--asgoria"><svg class="icon" aria-hidden="true"><use href="#i-ansuz"/></svg>Asgoria</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="docs-section" aria-labelledby="alert-o">
+            <h3 class="h3" id="alert-o">Aviso</h3>
+            <div class="stack stack--sm">
+              <div class="alert alert--danger"><svg class="icon" aria-hidden="true"><use href="#i-alert-circle"/></svg><div class="alert__body"><p class="alert__title">No se ha podido guardar</p><p>PocketBase no responde. Tus cambios siguen en este dispositivo.</p></div></div>
+              <div class="alert alert--warning"><svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg><div class="alert__body"><p class="alert__title">La ficha no cuadra con el motor</p><p>Habilidades: repartes 36 puntos y te corresponden 33.</p></div></div>
+              <div class="alert alert--success"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg><div class="alert__body"><p class="alert__title">Nivel 6 guardado</p><p>Ylva Hrafnsdóttir ya es Hechicera 6.</p></div></div>
+              <div class="alert"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><div class="alert__body"><p class="alert__title">Reglas actualizadas</p><p>Hay 3 novedades desde tu última visita.</p></div></div>
+            </div>
+          </section>
+
+          <section class="docs-section" aria-labelledby="note-o">
+            <h3 class="h3" id="note-o">Aviso compacto desplegable</h3>
+            <p class="meta">Para avisos del motor encima de una ficha: una línea de 44 de alto que no empuja el contenido; desplegado, el detalle y las acciones. <code>&lt;details&gt;</code> nativo: teclado y estado abierto sin JS.</p>
+            <div class="stack stack--sm">
+          <details class="engine-note">
+            <summary class="engine-note__summary"><svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg><span>1 aviso del motor</span><span class="engine-note__toggle" aria-hidden="true">· <span class="engine-note__closed">Ver</span><span class="engine-note__open">Ocultar</span><svg class="icon icon--sm engine-note__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></summary>
+            <div class="engine-note__body">
+              <p class="alert__title">La ficha no cuadra con el motor</p>
+              <p>Habilidades: repartes <strong class="num">36</strong> puntos y con Hechicera 6, INT 12 y Humana te corresponden <strong class="num">33</strong>.</p>
+              <div class="cluster"><a class="btn btn--secondary" href="#habilidades">Revisar habilidades</a><a class="btn btn--ghost" href="#">Ver el cálculo</a></div>
+            </div>
+          </details>
+          <details class="engine-note" open>
+            <summary class="engine-note__summary"><svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg><span>1 aviso del motor</span><span class="engine-note__toggle" aria-hidden="true">· <span class="engine-note__closed">Ver</span><span class="engine-note__open">Ocultar</span><svg class="icon icon--sm engine-note__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></summary>
+            <div class="engine-note__body">
+              <p class="alert__title">La ficha no cuadra con el motor</p>
+              <p>Habilidades: repartes <strong class="num">36</strong> puntos y con Hechicera 6, INT 12 y Humana te corresponden <strong class="num">33</strong>.</p>
+              <div class="cluster"><a class="btn btn--secondary" href="#habilidades">Revisar habilidades</a><a class="btn btn--ghost" href="#">Ver el cálculo</a></div>
+            </div>
+          </details>
+            </div>
+          </section>
+
+          <section class="docs-section" aria-labelledby="dlg-o">
+            <h3 class="h3" id="dlg-o">Diálogo</h3>
+            <div class="dialog dialog--static" role="group" aria-labelledby="dlg-t-o">
+              <div class="dialog__head"><h4 class="dialog__title" id="dlg-t-o">¿Borrar a Torvald Ormsson?</h4><button type="button" class="btn btn--ghost btn--icon" aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+              <div class="dialog__body"><p>Se borran su ficha, sus niveles, su inventario y sus notas. No se puede deshacer.</p></div>
+              <div class="dialog__foot"><button type="button" class="btn btn--ghost">Cancelar</button><button type="button" class="btn btn--danger"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Borrar</button></div>
+            </div>
+            <div class="cluster"><button type="button" class="btn btn--secondary" data-open-dialog="dlg-demo">Abrir como modal</button></div>
+          </section>
+
+          <section class="docs-section" aria-labelledby="vis-o">
+            <h3 class="h3" id="vis-o">Distintivo de visibilidad</h3>
+            <p class="meta">«Solo DM»: sello relleno + candado. «Pública»: contorno + ojo. Se distinguen sin color (forma, icono y texto).</p>
+            <div class="cluster"><span class="vis vis--dm"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Solo DM</span><span class="vis vis--public"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>Pública</span></div>
+            <p class="vis-banner vis-banner--dm"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span><strong>Solo DM.</strong> Los jugadores no ven esta entrada ni aparece en su búsqueda.</span></p>
+            <p class="vis-banner vis-banner--public"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><span><strong>Pública.</strong> La ve cualquier jugador con sesión.</span></p>
+          </section>
+
+          <section class="docs-section" aria-labelledby="layer-o">
+            <h3 class="h3" id="layer-o">Distintivo de capa de reglas</h3>
+            <p class="meta">Base (cubo, pizarra, contorno liso), Asgoria (runa ansuz, azul glaciar: color propio, distinto del latón de la app) y ajuste manual (lápiz, magenta, contorno discontinuo).</p>
+            <div class="cluster"><span class="layer layer--base"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg>Base</span><span class="layer layer--asgoria"><svg class="icon" aria-hidden="true"><use href="#i-ansuz"/></svg>Asgoria</span><span class="layer layer--manual"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg>Ajuste manual</span></div>
+          </section>
+</section>
+        <section class="specimen stack stack--lg" data-theme="light" aria-labelledby="tema-claro"><h2 class="h2" id="tema-claro">Tema claro</h2>
+          <section class="docs-section" aria-labelledby="btn-c">
+            <h3 class="h3" id="btn-c">Botón</h3>
+            <p class="meta">Primario (una acción principal por pantalla), secundario, fantasma, peligro y solo icono. Todos ≥ 44 × 44.</p>
+            <div class="cluster">
+              <button type="button" class="btn btn--primary">Guardar</button>
+              <button type="button" class="btn btn--primary is-hover">Hover</button>
+              <button type="button" class="btn btn--primary is-focus">Foco</button>
+              <button type="button" class="btn btn--primary is-active">Activo</button>
+              <button type="button" class="btn btn--primary" disabled>Deshabilitado</button>
+            </div>
+            <div class="cluster">
+              <button type="button" class="btn btn--secondary"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg>Editar</button>
+              <button type="button" class="btn btn--secondary is-hover">Hover</button>
+              <button type="button" class="btn btn--secondary is-focus">Foco</button>
+              <button type="button" class="btn btn--secondary" disabled>Deshabilitado</button>
+            </div>
+            <div class="cluster">
+              <button type="button" class="btn btn--ghost">Cancelar</button>
+              <button type="button" class="btn btn--ghost is-hover">Hover</button>
+              <button type="button" class="btn btn--ghost is-focus">Foco</button>
+              <button type="button" class="btn btn--ghost" disabled>Deshabilitado</button>
+            </div>
+            <div class="cluster">
+              <button type="button" class="btn btn--danger"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Borrar personaje</button>
+              <button type="button" class="btn btn--danger is-hover">Hover</button>
+              <button type="button" class="btn btn--danger is-focus">Foco</button>
+              <button type="button" class="btn btn--danger" disabled>Deshabilitado</button>
+            </div>
+            <div class="cluster">
+              <button type="button" class="btn btn--ghost btn--icon" aria-label="Buscar"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+              <button type="button" class="btn btn--secondary btn--icon" aria-label="Editar"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg></button>
+              <button type="button" class="btn btn--ghost btn--icon is-hover" aria-label="Cerrar (hover)"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+              <button type="button" class="btn btn--ghost btn--icon is-focus" aria-label="Más opciones (foco)"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></button>
+              <button type="button" class="btn btn--ghost btn--icon" aria-label="Borrar (deshabilitado)" disabled><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg></button>
+              <button type="button" class="btn btn--discord"><svg class="icon" aria-hidden="true"><use href="#i-discord"/></svg>Entrar con Discord</button>
+            </div>
+          </section>
+
+          <section class="docs-section" aria-labelledby="chip-c">
+            <h3 class="h3" id="chip-c">Chip y filtro</h3>
+            <p class="meta">Filtro conmutable (<code>aria-pressed</code>): se marca con check, borde y color, no solo color. Etiqueta (<code>.tag</code>) para datos no pulsables.</p>
+            <div class="chip-row" role="group" aria-label="Tipo de entrada">
+              <button type="button" class="chip" aria-pressed="true"><svg class="icon icon--sm chip__check" aria-hidden="true"><use href="#i-check"/></svg>NPC <span class="chip__count">27</span></button>
+              <button type="button" class="chip" aria-pressed="false"><svg class="icon icon--sm chip__check" aria-hidden="true"><use href="#i-check"/></svg>Lore <span class="chip__count">3</span></button>
+              <button type="button" class="chip is-hover" aria-pressed="false"><svg class="icon icon--sm chip__check" aria-hidden="true"><use href="#i-check"/></svg>Hover</button>
+              <button type="button" class="chip is-focus" aria-pressed="false"><svg class="icon icon--sm chip__check" aria-hidden="true"><use href="#i-check"/></svg>Foco</button>
+              <button type="button" class="chip" aria-pressed="false" disabled>Manuales <span class="chip__count">0</span></button>
+            </div>
+            <div class="cluster"><span class="tag"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"/></svg>Gadélica</span><span class="tag"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-flag"/></svg>Casa Lancet</span><span class="tag">importado</span></div>
+          </section>
+
+          <section class="docs-section" aria-labelledby="tabs-c">
+            <h3 class="h3" id="tabs-c">Pestañas</h3>
+            <div class="tabs" role="tablist" aria-label="Secciones de la clase">
+              <button type="button" class="tab" role="tab" aria-selected="true">Progresión</button>
+              <button type="button" class="tab is-hover" role="tab" aria-selected="false" tabindex="-1">Hover</button>
+              <button type="button" class="tab is-focus" role="tab" aria-selected="false" tabindex="-1">Foco</button>
+              <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" disabled>Conjuros</button>
+            </div>
+          </section>
+
+          <section class="docs-section" aria-labelledby="field-c">
+            <h3 class="h3" id="field-c">Campo, select y buscador</h3>
+            <div class="grid-auto">
+              <div class="field">
+                <label class="field__label" for="n-c">Nombre del personaje</label>
+                <input class="input" id="n-c" value="Ylva Hrafnsdóttir" />
+                <p class="field__hint">Como aparece en el juego.</p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="h-c">Hover</label>
+                <input class="input is-hover" id="h-c" placeholder="Nombre de la receta" />
+              </div>
+              <div class="field">
+                <label class="field__label" for="f-c">Foco</label>
+                <input class="input is-focus" id="f-c" value="Tinta sulf" />
+              </div>
+              <div class="field">
+                <label class="field__label" for="e-c">Nivel del alta</label>
+                <input class="input num" id="e-c" value="41" aria-invalid="true" aria-describedby="e-c-err" inputmode="numeric" />
+                <p class="field__error" id="e-c-err"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-alert-circle"/></svg>El nivel máximo es 40.</p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="d-c">Deshabilitado</label>
+                <input class="input" id="d-c" value="Humano" disabled />
+              </div>
+              <div class="field">
+                <label class="field__label" for="s-c">Clase</label>
+                <div class="select-wrap">
+                  <select class="select" id="s-c"><option>Hechicero</option><option>Clérigo</option><option>Guerrero</option><option>Explorador</option><option>Druida</option></select>
+                  <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="q-c">Buscar en los manuales</label>
+                <div class="search">
+                  <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+                  <input class="input" id="q-c" type="search" placeholder="Dote, clase, conjuro…" value="Soltura" />
+                  <button type="button" class="btn btn--ghost btn--icon search__clear" aria-label="Borrar búsqueda"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="docs-section" aria-labelledby="list-c">
+            <h3 class="h3" id="list-c">Lista</h3>
+            <p class="meta">En listas y en la palette solo se marca lo <strong>público</strong>: lo normal en el Grimorio es «Solo DM» (785 de 786) y se anuncia solo a lectores de pantalla. El sello «Solo DM» se ve en la ficha.</p>
+            <ul class="list" role="list">
+              <li><a class="list-item" href="#"><svg class="icon list-item__icon" aria-hidden="true"><use href="#i-mask"/></svg><span class="list-item__body"><span class="list-item__title">Lady Edith Lancet</span><span class="list-item__meta">NPC · Gadélica · Casa Lancet</span></span><span class="list-item__trail"><span class="visually-hidden">Solo DM</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></a></li>
+              <li><a class="list-item is-hover" href="#"><svg class="icon list-item__icon" aria-hidden="true"><use href="#i-map"/></svg><span class="list-item__body"><span class="list-item__title">Situación de Loren (hover)</span><span class="list-item__meta">Situación por regiones · Loren</span></span><span class="list-item__trail"><span class="vis vis--public"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>Pública</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></a></li>
+              <li><a class="list-item is-active" href="#" aria-current="page"><svg class="icon list-item__icon" aria-hidden="true"><use href="#i-scroll"/></svg><span class="list-item__body"><span class="list-item__title">Casas nobles e instituciones (actual)</span><span class="list-item__meta">Lore · Gadélica</span></span><span class="list-item__trail"><span class="visually-hidden">Solo DM</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></a></li>
+              <li><a class="list-item is-focus" href="#"><svg class="icon list-item__icon" aria-hidden="true"><use href="#i-feather"/></svg><span class="list-item__body"><span class="list-item__title">Aedan de Valmont (foco)</span><span class="list-item__meta">PJ del foro · Humano · Hechicero · activo</span></span><span class="list-item__trail"><span class="visually-hidden">Solo DM</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></a></li>
+            </ul>
+          </section>
+
+          <section class="docs-section" aria-labelledby="card-c">
+            <h3 class="h3" id="card-c">Tarjeta</h3>
+            <div class="grid-auto">
+              <section class="card">
+                <div class="card__head"><svg class="icon" aria-hidden="true"><use href="#i-hammer"/></svg><h4 class="card__title">Encantamiento</h4></div>
+                <p class="meta">Pergaminos, tintas, círculos mágicos, runas, transmutaciones y piedras de encantamiento.</p>
+                <div class="cluster"><button type="button" class="btn btn--secondary">¿Qué puedo fabricar?</button></div>
+              </section>
+              <a class="card is-hover" href="#">
+                <div class="card__head"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span class="card__title">Hechicero (tarjeta enlace, hover)</span></div>
+                <p class="meta">Lanzador arcano espontáneo · d4 · Carisma</p>
+                <div class="cluster"><span class="layer layer--base"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg>Base</span></div>
+              </a>
+            </div>
+          </section>
+
+          <section class="docs-section" aria-labelledby="table-c">
+            <h3 class="h3" id="table-c">Tabla densa</h3>
+            <p class="meta">Filas de 36 de alto para leer; lo pulsable dentro (<code>.row-link</code>) mantiene 44. Cifras tabulares.</p>
+            <div class="table-wrap">
+              <table class="table table--dense">
+                <caption>Inscripción de pergaminos</caption>
+                <thead><tr><th scope="col">Receta</th><th scope="col" class="num">Nivel</th><th scope="col" class="num">CD</th><th scope="col">Capa</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row"><a class="row-link" href="#">Rollo de pergamino en blanco</a></th><td class="num">1</td><td class="num">14</td><td><span class="layer layer--base"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg>Base</span></td></tr>
+                  <tr class="is-hover"><th scope="row"><a class="row-link" href="#">Tinta ferrogálica refinada</a></th><td class="num">2</td><td class="num">15</td><td><span class="layer layer--asgoria"><svg class="icon" aria-hidden="true"><use href="#i-ansuz"/></svg>Asgoria</span></td></tr>
+                  <tr><th scope="row"><a class="row-link" href="#">Tinta elemental</a></th><td class="num">4</td><td class="num">18</td><td><span class="layer layer--manual"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg>Ajuste manual</span></td></tr>
+                  <tr class="is-flagged"><th scope="row"><a class="row-link" href="#">Círculo mágico: Gungnirsmerki</a></th><td class="num">6</td><td class="num">22</td><td><span class="layer layer--asgoria"><svg class="icon" aria-hidden="true"><use href="#i-ansuz"/></svg>Asgoria</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="docs-section" aria-labelledby="alert-c">
+            <h3 class="h3" id="alert-c">Aviso</h3>
+            <div class="stack stack--sm">
+              <div class="alert alert--danger"><svg class="icon" aria-hidden="true"><use href="#i-alert-circle"/></svg><div class="alert__body"><p class="alert__title">No se ha podido guardar</p><p>PocketBase no responde. Tus cambios siguen en este dispositivo.</p></div></div>
+              <div class="alert alert--warning"><svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg><div class="alert__body"><p class="alert__title">La ficha no cuadra con el motor</p><p>Habilidades: repartes 36 puntos y te corresponden 33.</p></div></div>
+              <div class="alert alert--success"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg><div class="alert__body"><p class="alert__title">Nivel 6 guardado</p><p>Ylva Hrafnsdóttir ya es Hechicera 6.</p></div></div>
+              <div class="alert"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><div class="alert__body"><p class="alert__title">Reglas actualizadas</p><p>Hay 3 novedades desde tu última visita.</p></div></div>
+            </div>
+          </section>
+
+          <section class="docs-section" aria-labelledby="note-c">
+            <h3 class="h3" id="note-c">Aviso compacto desplegable</h3>
+            <p class="meta">Para avisos del motor encima de una ficha: una línea de 44 de alto que no empuja el contenido; desplegado, el detalle y las acciones. <code>&lt;details&gt;</code> nativo: teclado y estado abierto sin JS.</p>
+            <div class="stack stack--sm">
+          <details class="engine-note">
+            <summary class="engine-note__summary"><svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg><span>1 aviso del motor</span><span class="engine-note__toggle" aria-hidden="true">· <span class="engine-note__closed">Ver</span><span class="engine-note__open">Ocultar</span><svg class="icon icon--sm engine-note__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></summary>
+            <div class="engine-note__body">
+              <p class="alert__title">La ficha no cuadra con el motor</p>
+              <p>Habilidades: repartes <strong class="num">36</strong> puntos y con Hechicera 6, INT 12 y Humana te corresponden <strong class="num">33</strong>.</p>
+              <div class="cluster"><a class="btn btn--secondary" href="#habilidades">Revisar habilidades</a><a class="btn btn--ghost" href="#">Ver el cálculo</a></div>
+            </div>
+          </details>
+          <details class="engine-note" open>
+            <summary class="engine-note__summary"><svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg><span>1 aviso del motor</span><span class="engine-note__toggle" aria-hidden="true">· <span class="engine-note__closed">Ver</span><span class="engine-note__open">Ocultar</span><svg class="icon icon--sm engine-note__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></summary>
+            <div class="engine-note__body">
+              <p class="alert__title">La ficha no cuadra con el motor</p>
+              <p>Habilidades: repartes <strong class="num">36</strong> puntos y con Hechicera 6, INT 12 y Humana te corresponden <strong class="num">33</strong>.</p>
+              <div class="cluster"><a class="btn btn--secondary" href="#habilidades">Revisar habilidades</a><a class="btn btn--ghost" href="#">Ver el cálculo</a></div>
+            </div>
+          </details>
+            </div>
+          </section>
+
+          <section class="docs-section" aria-labelledby="dlg-c">
+            <h3 class="h3" id="dlg-c">Diálogo</h3>
+            <div class="dialog dialog--static" role="group" aria-labelledby="dlg-t-c">
+              <div class="dialog__head"><h4 class="dialog__title" id="dlg-t-c">¿Borrar a Torvald Ormsson?</h4><button type="button" class="btn btn--ghost btn--icon" aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+              <div class="dialog__body"><p>Se borran su ficha, sus niveles, su inventario y sus notas. No se puede deshacer.</p></div>
+              <div class="dialog__foot"><button type="button" class="btn btn--ghost">Cancelar</button><button type="button" class="btn btn--danger"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Borrar</button></div>
+            </div>
+            <div class="cluster"><button type="button" class="btn btn--secondary" data-open-dialog="dlg-demo">Abrir como modal</button></div>
+          </section>
+
+          <section class="docs-section" aria-labelledby="vis-c">
+            <h3 class="h3" id="vis-c">Distintivo de visibilidad</h3>
+            <p class="meta">«Solo DM»: sello relleno + candado. «Pública»: contorno + ojo. Se distinguen sin color (forma, icono y texto).</p>
+            <div class="cluster"><span class="vis vis--dm"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Solo DM</span><span class="vis vis--public"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>Pública</span></div>
+            <p class="vis-banner vis-banner--dm"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span><strong>Solo DM.</strong> Los jugadores no ven esta entrada ni aparece en su búsqueda.</span></p>
+            <p class="vis-banner vis-banner--public"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><span><strong>Pública.</strong> La ve cualquier jugador con sesión.</span></p>
+          </section>
+
+          <section class="docs-section" aria-labelledby="layer-c">
+            <h3 class="h3" id="layer-c">Distintivo de capa de reglas</h3>
+            <p class="meta">Base (cubo, pizarra, contorno liso), Asgoria (runa ansuz, azul glaciar: color propio, distinto del latón de la app) y ajuste manual (lápiz, magenta, contorno discontinuo).</p>
+            <div class="cluster"><span class="layer layer--base"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg>Base</span><span class="layer layer--asgoria"><svg class="icon" aria-hidden="true"><use href="#i-ansuz"/></svg>Asgoria</span><span class="layer layer--manual"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg>Ajuste manual</span></div>
+          </section>
+</section>
+      </div>
+    </main>
+    <dialog class="dialog" id="dlg-demo" aria-labelledby="dlg-demo-t">
+      <form method="dialog">
+        <div class="dialog__head"><h2 class="dialog__title" id="dlg-demo-t">¿Borrar a Torvald Ormsson?</h2><button class="btn btn--ghost btn--icon" value="cancel" aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+        <div class="dialog__body"><p>Se borran su ficha, sus niveles, su inventario y sus notas. No se puede deshacer.</p></div>
+        <div class="dialog__foot"><button class="btn btn--ghost" value="cancel">Cancelar</button><button class="btn btn--danger" value="ok"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Borrar</button></div>
+      </form>
+    </dialog>
+  </body>
+</html>

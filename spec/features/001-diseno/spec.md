@@ -1,6 +1,6 @@
 # 001 · Diseño
 
-**Estado:** pendiente · 0 de 2 tareas · siguiente: T1. Cambio del 23/12/2026: T2 incluye las maquetas de los manuales (lista, clase y dote).
+**Estado:** en curso · 1 de 2 tareas · siguiente: T2. T1 hecha el 23/12/2026: dirección «Grimorio moderno» aprobada por el humano el mismo día, con sus retoques (tokens, componentes y maquetas en `/docs/design/`; todas sus decisiones, cerradas al final de `docs/design/tokens.md`). Cambio del 23/12/2026: T2 incluye las maquetas de los manuales (lista, clase y dote).
 **Hito:** Demo para Nobody
 
 ## Objetivo

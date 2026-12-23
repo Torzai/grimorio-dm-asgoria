@@ -9,7 +9,7 @@ El orden de la tabla es el orden de trabajo.
 
 | # | Feature | Tareas | Hito | Estado |
 |---|---|---|---|---|
-| 001 | [Diseño](../features/001-diseno/spec.md) | 2 | Demo | Pendiente · siguiente: 001/T1 |
+| 001 | [Diseño](../features/001-diseno/spec.md) | 2 | Demo | En curso · 001/T1 hecha · siguiente: 001/T2 |
 | 002 | [Infraestructura](../features/002-infraestructura/spec.md) | 4 | Demo | Pendiente |
 | 003 | [Acceso con Discord](../features/003-acceso-discord/spec.md) | 3 | Demo | Pendiente |
 | 004 | [Reglas, motor y manuales](../features/004-reglas-motor-manuales/spec.md) | 6 | Demo | Pendiente |
@@ -46,9 +46,9 @@ Al cerrar 007 tiene que poder enseñarse, con la lista blanca:
 
 Al 23/12/2026.
 
-- **Hecho:** la re-especificación del 23/12/2026: constitución, spec, plan y tasks v2 para la app web con roles, con el inventario del código; los documentos v1 y sus maquetas, sin modificar, hoy en `spec/legacy/`. Se aceptó con los documentos v1 intactos, cada decisión del encargo en la spec o el plan, lo fuera del MVP marcado y nada fuera de la documentación cambiado. Su reparto en esta estructura por features, con ADR-15 (la demo antes que el Grimorio) y HU-J02b (alta de un personaje existente), el mismo día (`Spec: 000`).
-- **Siguiente:** 001/T1 · Diseño y design tokens.
-- **Pendiente:** features 001 a 012 (44 tareas).
+- **Hecho:** la re-especificación del 23/12/2026: constitución, spec, plan y tasks v2 para la app web con roles, con el inventario del código; los documentos v1 y sus maquetas, sin modificar, hoy en `spec/legacy/`. Se aceptó con los documentos v1 intactos, cada decisión del encargo en la spec o el plan, lo fuera del MVP marcado y nada fuera de la documentación cambiado. Su reparto en esta estructura por features, con ADR-15 (la demo antes que el Grimorio) y HU-J02b (alta de un personaje existente), el mismo día (`Spec: 000`). 001/T1 (23/12/2026): la referencia visual «Grimorio moderno» en `/docs/design/` (tokens con contraste medido en los dos temas, componentes y maquetas a 390 y 1280 px); dirección aprobada por el humano el mismo día.
+- **Siguiente:** 001/T2 · Referencias visuales del resto de pantallas. Con 001/T1 hecha, las tareas de UI que no esperan a T2 ya pueden fijar estilo con `/docs/design/`.
+- **Pendiente:** 001/T2 y las features 002 a 012 (43 tareas).
 - **Código existente:** la app local v1 (Grimorio de solo lectura con el contenido en el bundle), sin cambios. El Creador (T18 de `spec/legacy/tasks.md`) ya está commiteado.
 - **Contenido listo para importar:** 741 PJ del foro, 7 situaciones por región, 3 entradas de lore (cosmología, casas nobles e instituciones, normas DM), 27 NPC, 7 zonas, 1 oficio (Encantamiento) y 1 paleta del Creador (Criaturas).
 

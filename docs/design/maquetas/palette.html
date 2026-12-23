@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Palette Ctrl+K · Grimorio · Maqueta</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../fuentes.css" />
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="../componentes.css" />
+    <script src="../demo.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="shell-dm.html"><svg class="icon" aria-hidden="true"><use href="#i-sigil"/></svg><span><span class="brand__name">Grimorio</span><span class="brand__sub">Asgoria</span></span></a>
+        <nav aria-label="Principal" class="stack stack--lg">
+          <ul class="nav-section list-reset" role="list"><li><a class="nav-link" href="shell-dm.html"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Inicio</a></li><li><a class="nav-link" href="personaje.html"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Mi personaje</a></li><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Manuales</a></li><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-hammer"/></svg>Oficios</a></li><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>Novedades<span class="nav-link__count">3</span></a></li></ul><div class="nav-section"><h2 class="eyebrow" id="nav-grimorio">Grimorio</h2><ul class="nav-section list-reset" role="list" aria-labelledby="nav-grimorio"><li><a class="nav-link" href="grimorio-lista.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-grimoire"/></svg>Todas las entradas<span class="nav-link__count">786</span></a></li><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-mask"/></svg>NPC<span class="nav-link__count">27</span></a></li><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-feather"/></svg>PJ del foro<span class="nav-link__count">741</span></a></li><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-scroll"/></svg>Lore<span class="nav-link__count">3</span></a></li><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Situación por regiones<span class="nav-link__count">7</span></a></li><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Zonas<span class="nav-link__count">7</span></a></li><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-claw"/></svg>Creador<span class="nav-link__count">1</span></a></li><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Personajes de jugadores</a></li></ul></div>
+        </nav>
+        <div class="sidebar__foot">
+          <div class="menu-item"><span class="avatar">Z</span><span class="char-select__text"><span class="char-select__name">Zai</span><span class="char-select__sub">Rol: dm</span></span></div>
+          <a class="nav-link" href="entrar.html"><svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg>Salir</a>
+        </div>
+      </aside>
+      <div class="shell__main">
+        <header class="topbar">
+          <a class="topbar__brand btn btn--ghost btn--icon" href="shell-dm.html" aria-label="Grimorio · Inicio"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-sigil"/></svg></a>
+          <div class="char-select">
+            <button type="button" class="char-select__button" data-popover aria-controls="char-pop" aria-expanded="false" aria-haspopup="true">
+              <span class="avatar">BS</span>
+              <span class="char-select__text"><span class="char-select__name">Brenna Skjöld</span><span class="char-select__sub">Humana · Clériga 4</span></span>
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+              <span class="visually-hidden">· cambiar de personaje</span>
+            </button>
+            <div class="popover" id="char-pop" hidden>
+              <p class="eyebrow popover__label">Tus personajes</p>
+              <ul class="list-reset" role="list"><li><a class="menu-item" href="personaje.html" aria-current="true"><span class="avatar">BS</span><span class="char-select__text"><span class="char-select__name">Brenna Skjöld</span><span class="char-select__sub">Humana · Clériga 4</span></span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></a></li></ul>
+              <hr class="menu-sep" />
+              <a class="menu-item" href="#"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Nuevo personaje</a>
+              <a class="menu-item" href="#"><svg class="icon" aria-hidden="true"><use href="#i-level-up"/></svg>Dar de alta uno existente</a>
+            </div>
+          </div>
+          <span class="spacer"></span>
+          <button type="button" class="search-trigger" data-open-palette aria-label="Buscar" aria-keyshortcuts="Control+K"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="search-trigger__label">Buscar</span><kbd class="kbd">Ctrl K</kbd></button>
+          <button type="button" class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Cambiar de tema"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
+        </header>
+        <main id="main" class="page">
+          <header class="page-head">
+            <p class="eyebrow">Grimorio</p>
+            <h1 class="h1">Entradas</h1>
+            <p class="meta num">786 entradas · 785 solo DM · 1 pública. Sin distintivo: solo DM.</p>
+            <div class="page-head__actions"><a class="btn btn--primary" href="#"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Nueva entrada</a></div>
+          </header>
+          <div class="stack stack--sm">
+            <div class="search">
+              <label for="filtro" class="visually-hidden">Filtrar entradas</label>
+              <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+              <input class="input" id="filtro" type="search" placeholder="Filtrar por nombre, zona o facción" />
+            </div>
+            <div class="chip-row" role="group" aria-label="Tipo de entrada">
+              <button type="button" class="chip" data-single aria-pressed="true"><svg class="icon icon--sm chip__check" aria-hidden="true"><use href="#i-check"/></svg>Todas <span class="chip__count">786</span></button>
+              <button type="button" class="chip" data-single aria-pressed="false"><svg class="icon icon--sm chip__check" aria-hidden="true"><use href="#i-check"/></svg>NPC <span class="chip__count">27</span></button>
+              <button type="button" class="chip" data-single aria-pressed="false"><svg class="icon icon--sm chip__check" aria-hidden="true"><use href="#i-check"/></svg>PJ del foro <span class="chip__count">741</span></button>
+              <button type="button" class="chip" data-single aria-pressed="false"><svg class="icon icon--sm chip__check" aria-hidden="true"><use href="#i-check"/></svg>Lore <span class="chip__count">3</span></button>
+              <button type="button" class="chip" data-single aria-pressed="false"><svg class="icon icon--sm chip__check" aria-hidden="true"><use href="#i-check"/></svg>Situación <span class="chip__count">7</span></button>
+              <button type="button" class="chip" data-single aria-pressed="false"><svg class="icon icon--sm chip__check" aria-hidden="true"><use href="#i-check"/></svg>Zonas <span class="chip__count">7</span></button>
+              <button type="button" class="chip" data-single aria-pressed="false"><svg class="icon icon--sm chip__check" aria-hidden="true"><use href="#i-check"/></svg>Creador <span class="chip__count">1</span></button>
+            </div>
+            <div class="tabs" role="tablist" aria-label="Visibilidad">
+              <button type="button" class="tab" role="tab" aria-selected="true">Todas</button>
+              <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"/></svg>Solo DM</button>
+              <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-eye"/></svg>Públicas</button>
+            </div>
+          </div>
+          <ul class="list" role="list" aria-label="Entradas">
+            <li><a class="list-item" href="grimorio-npc-solo-dm.html"><svg class="icon list-item__icon" aria-hidden="true"><use href="#i-mask"/></svg><span class="list-item__body"><span class="list-item__title">Lady Edith Lancet</span><span class="list-item__meta">NPC · Gadélica · Casa Lancet</span></span><span class="list-item__trail"><span class="visually-hidden">Solo DM</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></a></li><li><a class="list-item" href="grimorio-situacion-publica.html"><svg class="icon list-item__icon" aria-hidden="true"><use href="#i-map"/></svg><span class="list-item__body"><span class="list-item__title">Situación de Loren</span><span class="list-item__meta">Situación por regiones · Loren</span></span><span class="list-item__trail"><span class="vis vis--public"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>Pública</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></a></li><li><a class="list-item" href="#"><svg class="icon list-item__icon" aria-hidden="true"><use href="#i-mask"/></svg><span class="list-item__body"><span class="list-item__title">Nerya</span><span class="list-item__meta">NPC · Gadélica · Casa Lancet</span></span><span class="list-item__trail"><span class="visually-hidden">Solo DM</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></a></li><li><a class="list-item" href="#"><svg class="icon list-item__icon" aria-hidden="true"><use href="#i-mask"/></svg><span class="list-item__body"><span class="list-item__title">Sir Wellington</span><span class="list-item__meta">NPC · Gadélica · Casa MacQuoid</span></span><span class="list-item__trail"><span class="visually-hidden">Solo DM</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></a></li><li><a class="list-item" href="#"><svg class="icon list-item__icon" aria-hidden="true"><use href="#i-mask"/></svg><span class="list-item__body"><span class="list-item__title">Sir Aethelbald</span><span class="list-item__meta">NPC · Gadélica · Casa Von Kleist</span></span><span class="list-item__trail"><span class="visually-hidden">Solo DM</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></a></li><li><a class="list-item" href="#"><svg class="icon list-item__icon" aria-hidden="true"><use href="#i-mask"/></svg><span class="list-item__body"><span class="list-item__title">Arzobispo Kerobal De Zúrban Margaleón XI</span><span class="list-item__meta">NPC · Gadélica · Iglesia de Gadélica</span></span><span class="list-item__trail"><span class="visually-hidden">Solo DM</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></a></li><li><a class="list-item" href="#"><svg class="icon list-item__icon" aria-hidden="true"><use href="#i-scroll"/></svg><span class="list-item__body"><span class="list-item__title">Casas nobles e instituciones</span><span class="list-item__meta">Lore · Gadélica</span></span><span class="list-item__trail"><span class="visually-hidden">Solo DM</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></a></li><li><a class="list-item" href="#"><svg class="icon list-item__icon" aria-hidden="true"><use href="#i-scroll"/></svg><span class="list-item__body"><span class="list-item__title">El cosmos de Asgoria</span><span class="list-item__meta">Lore · cosmología</span></span><span class="list-item__trail"><span class="visually-hidden">Solo DM</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></a></li><li><a class="list-item" href="#"><svg class="icon list-item__icon" aria-hidden="true"><use href="#i-feather"/></svg><span class="list-item__body"><span class="list-item__title">Aedan de Valmont</span><span class="list-item__meta">PJ del foro · Humano · Hechicero · activo</span></span><span class="list-item__trail"><span class="visually-hidden">Solo DM</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></a></li><li><a class="list-item" href="#"><svg class="icon list-item__icon" aria-hidden="true"><use href="#i-claw"/></svg><span class="list-item__body"><span class="list-item__title">Criaturas</span><span class="list-item__meta">Creador · paleta</span></span><span class="list-item__trail"><span class="visually-hidden">Solo DM</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></a></li>
+          </ul>
+          <p class="meta">Mostrando 10 de 786 · <a href="#">Cargar más</a></p>
+        </main>
+      </div>
+    </div>
+    <nav class="bottom-nav" aria-label="Principal (móvil)"><ul><li><a href="shell-dm.html"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Inicio</a></li><li><a href="grimorio-lista.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-grimoire"/></svg>Grimorio</a></li><li><a href="personaje.html"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Personaje</a></li><li><a href="#"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Manuales</a></li><li><button type="button" data-popover aria-controls="more-pop" aria-expanded="false" aria-haspopup="true"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg>Más</button><div class="popover popover--up" id="more-pop" hidden><ul class="list-reset" role="list"><li><a class="menu-item" href="#"><svg class="icon" aria-hidden="true"><use href="#i-hammer"/></svg>Oficios</a></li><li><a class="menu-item" href="#"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>Novedades</a></li><li><a class="menu-item" href="#"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Personajes de jugadores</a></li></ul></div></li></ul></nav>
+    <div class="palette-overlay" data-palette>
+      <div class="palette" role="dialog" aria-modal="true" aria-labelledby="palette-title">
+        <h2 id="palette-title" class="visually-hidden">Buscar en Asgoria</h2>
+        <div class="palette__head">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <label for="palette-q" class="visually-hidden">Buscar</label>
+          <input id="palette-q" class="palette__input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-results" aria-activedescendant="opt-1" aria-autocomplete="list" autocomplete="off" value="lanc" />
+          <kbd class="kbd show-desktop-inline">Esc</kbd>
+          <button type="button" class="btn btn--ghost btn--icon" data-close-palette aria-label="Cerrar búsqueda"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="palette__filters chip-row" role="group" aria-label="Filtrar por tipo">
+          <button type="button" class="chip" data-single aria-pressed="true"><svg class="icon icon--sm chip__check" aria-hidden="true"><use href="#i-check"/></svg>Todo <span class="chip__count">8</span></button>
+          <button type="button" class="chip" data-single aria-pressed="false"><svg class="icon icon--sm chip__check" aria-hidden="true"><use href="#i-check"/></svg>NPC <span class="chip__count">2</span></button>
+          <button type="button" class="chip" data-single aria-pressed="false"><svg class="icon icon--sm chip__check" aria-hidden="true"><use href="#i-check"/></svg>Lore <span class="chip__count">1</span></button>
+          <button type="button" class="chip" data-single aria-pressed="false"><svg class="icon icon--sm chip__check" aria-hidden="true"><use href="#i-check"/></svg>PJ del foro <span class="chip__count">5</span></button>
+          <button type="button" class="chip" data-single aria-pressed="false" disabled>Manuales <span class="chip__count">0</span></button>
+        </div>
+        <div class="palette__results" id="palette-results" role="listbox" aria-label="Resultados">
+          <div class="palette__group" role="group" aria-labelledby="g-npc"><div class="palette__group-label eyebrow" id="g-npc" role="presentation"><span>NPC</span><span class="num">2</span></div><div class="palette__option" role="option" id="opt-1" aria-selected="true"><svg class="icon" aria-hidden="true"><use href="#i-mask"/></svg><span class="palette__option-body"><span class="palette__option-title">Lady Edith <mark>Lanc</mark>et</span><span class="palette__option-meta">Gadélica · Casa Lancet</span></span><span class="visually-hidden">Solo DM</span><span class="palette__enter"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-enter"/></svg></span></div><div class="palette__option" role="option" id="opt-2" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="#i-mask"/></svg><span class="palette__option-body"><span class="palette__option-title">Nerya</span><span class="palette__option-meta">Gadélica · Casa <mark>Lanc</mark>et</span></span><span class="visually-hidden">Solo DM</span><span class="palette__enter"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-enter"/></svg></span></div></div>
+          <div class="palette__group" role="group" aria-labelledby="g-lore"><div class="palette__group-label eyebrow" id="g-lore" role="presentation"><span>Lore</span><span class="num">1</span></div><div class="palette__option" role="option" id="opt-3" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="#i-scroll"/></svg><span class="palette__option-body"><span class="palette__option-title">Casa <mark>Lanc</mark>et</span><span class="palette__option-meta">Casas nobles e instituciones · sección</span></span><span class="visually-hidden">Solo DM</span><span class="palette__enter"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-enter"/></svg></span></div></div>
+          <div class="palette__group" role="group" aria-labelledby="g-pj"><div class="palette__group-label eyebrow" id="g-pj" role="presentation"><span>PJ del foro</span><span class="num">5</span></div><div class="palette__option" role="option" id="opt-4" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="#i-feather"/></svg><span class="palette__option-body"><span class="palette__option-title">C<mark>lanc</mark>y</span><span class="palette__option-meta">Semielfo · Paladín, Hechicero, Arquero Arcano · inactivo</span></span><span class="visually-hidden">Solo DM</span><span class="palette__enter"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-enter"/></svg></span></div><div class="palette__option" role="option" id="opt-5" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="#i-feather"/></svg><span class="palette__option-body"><span class="palette__option-title">Bran B<mark>lanc</mark></span><span class="palette__option-meta">Enano · Pícaro · inactivo</span></span><span class="visually-hidden">Solo DM</span><span class="palette__enter"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-enter"/></svg></span></div><div class="palette__option" role="option" id="opt-6" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="#i-feather"/></svg><span class="palette__option-body"><span class="palette__option-title">Fleur B<mark>lanc</mark>he</span><span class="palette__option-meta">Semielfo · Bardo, Arquero Arcano · inactivo</span></span><span class="visually-hidden">Solo DM</span><span class="palette__enter"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-enter"/></svg></span></div><div class="palette__option" role="option" id="opt-7" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="#i-feather"/></svg><span class="palette__option-body"><span class="palette__option-title">Dalia Melena B<mark>lanc</mark>a</span><span class="palette__option-meta">Humano · Guerrero, Pícaro, Guardia Negro · inactivo</span></span><span class="visually-hidden">Solo DM</span><span class="palette__enter"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-enter"/></svg></span></div><div class="palette__option" role="option" id="opt-8" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="#i-feather"/></svg><span class="palette__option-body"><span class="palette__option-title">Al'<mark>lan</mark> Ferendhar</span><span class="palette__option-meta">Coincidencia aproximada</span></span><span class="visually-hidden">Solo DM</span><span class="palette__enter"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-enter"/></svg></span></div></div>
+        </div>
+        <div class="palette__foot" aria-hidden="true">
+          <span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-updown"/></svg>Moverse</span><span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-enter"/></svg>Abrir</span><span><kbd>Esc</kbd>Cerrar</span><span class="spacer"></span><span>Sin distintivo: solo DM</span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Mi personaje · Grimorio · Maqueta</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../fuentes.css" />
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="../componentes.css" />
+    <script src="../demo.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="shell-jugador.html"><svg class="icon" aria-hidden="true"><use href="#i-sigil"/></svg><span><span class="brand__name">Grimorio</span><span class="brand__sub">Asgoria</span></span></a>
+        <nav aria-label="Principal" class="stack stack--lg">
+          <ul class="nav-section list-reset" role="list"><li><a class="nav-link" href="shell-jugador.html"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Inicio</a></li><li><a class="nav-link" href="personaje.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Mi personaje</a></li><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Manuales</a></li><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-hammer"/></svg>Oficios</a></li><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>Novedades<span class="nav-link__count">3</span></a></li></ul>
+        </nav>
+        <div class="sidebar__foot">
+          <div class="menu-item"><span class="avatar">H</span><span class="char-select__text"><span class="char-select__name">Halvard</span><span class="char-select__sub">Rol: jugador</span></span></div>
+          <a class="nav-link" href="entrar.html"><svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg>Salir</a>
+        </div>
+      </aside>
+      <div class="shell__main">
+        <header class="topbar">
+          <a class="topbar__brand btn btn--ghost btn--icon" href="shell-jugador.html" aria-label="Grimorio · Inicio"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-sigil"/></svg></a>
+          <div class="char-select">
+            <button type="button" class="char-select__button" data-popover aria-controls="char-pop" aria-expanded="false" aria-haspopup="true">
+              <span class="avatar">YH</span>
+              <span class="char-select__text"><span class="char-select__name">Ylva Hrafnsdóttir</span><span class="char-select__sub">Humana · Hechicera 6</span></span>
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+              <span class="visually-hidden">· cambiar de personaje</span>
+            </button>
+            <div class="popover" id="char-pop" hidden>
+              <p class="eyebrow popover__label">Tus personajes</p>
+              <ul class="list-reset" role="list"><li><a class="menu-item" href="personaje.html" aria-current="true"><span class="avatar">YH</span><span class="char-select__text"><span class="char-select__name">Ylva Hrafnsdóttir</span><span class="char-select__sub">Humana · Hechicera 6</span></span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></a></li><li><a class="menu-item" href="personaje.html"><span class="avatar">TO</span><span class="char-select__text"><span class="char-select__name">Torvald Ormsson</span><span class="char-select__sub">Enano · Guerrero 3 · alta</span></span></a></li></ul>
+              <hr class="menu-sep" />
+              <a class="menu-item" href="#"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Nuevo personaje</a>
+              <a class="menu-item" href="#"><svg class="icon" aria-hidden="true"><use href="#i-level-up"/></svg>Dar de alta uno existente</a>
+            </div>
+          </div>
+          <span class="spacer"></span>
+          <button type="button" class="search-trigger" data-open-palette aria-label="Buscar" aria-keyshortcuts="Control+K"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="search-trigger__label">Buscar</span><kbd class="kbd">Ctrl K</kbd></button>
+          <button type="button" class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Cambiar de tema"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
+        </header>
+        <main id="main" class="page">
+          <header class="page-head">
+            <p class="eyebrow">Mi personaje</p>
+            <h1 class="h1">Ylva Hrafnsdóttir</h1>
+            <p class="meta">Humana · Hechicera 6 · Neutral buena · Odín, Padre de Todos</p>
+            <div class="page-head__actions"><a class="btn btn--primary" href="#"><svg class="icon" aria-hidden="true"><use href="#i-level-up"/></svg>Subir de nivel</a><a class="btn btn--secondary" href="#"><svg class="icon" aria-hidden="true"><use href="#i-history"/></svg>Evolución</a></div>
+          </header>
+          <details class="engine-note">
+            <summary class="engine-note__summary"><svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg><span>1 aviso del motor</span><span class="engine-note__toggle" aria-hidden="true">· <span class="engine-note__closed">Ver</span><span class="engine-note__open">Ocultar</span><svg class="icon icon--sm engine-note__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></summary>
+            <div class="engine-note__body">
+              <p class="alert__title">La ficha no cuadra con el motor</p>
+              <p>Habilidades: repartes <strong class="num">36</strong> puntos y con Hechicera 6, INT 12 y Humana te corresponden <strong class="num">33</strong>.</p>
+              <div class="cluster"><a class="btn btn--secondary" href="#habilidades">Revisar habilidades</a><a class="btn btn--ghost" href="#">Ver el cálculo</a></div>
+            </div>
+          </details>
+          <nav class="section-nav" aria-label="Secciones de la ficha">
+            <div class="chip-row">
+              <a class="chip" href="#resumen" aria-current="true">Resumen</a><a class="chip" href="#habilidades">Habilidades</a><a class="chip" href="#dotes">Dotes</a><a class="chip" href="#equipo">Equipo</a>
+            </div>
+          </nav>
+          <section class="sheet-section" id="resumen" aria-labelledby="atr-h">
+            <div class="sheet-section__head"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><h2 class="h3" id="atr-h">Atributos</h2></div>
+            <div class="stat-grid">
+              <div class="stat"><abbr class="stat__label" title="Fuerza">FUE</abbr><span class="stat__value">8</span><span class="stat__mod">−1</span></div><div class="stat"><abbr class="stat__label" title="Destreza">DES</abbr><span class="stat__value">14</span><span class="stat__mod">+2</span></div><div class="stat"><abbr class="stat__label" title="Constitución">CON</abbr><span class="stat__value">14</span><span class="stat__mod">+2</span></div><div class="stat"><abbr class="stat__label" title="Inteligencia">INT</abbr><span class="stat__value">12</span><span class="stat__mod">+1</span></div><div class="stat"><abbr class="stat__label" title="Sabiduría">SAB</abbr><span class="stat__value">10</span><span class="stat__mod">+0</span></div><div class="stat"><abbr class="stat__label" title="Carisma">CAR</abbr><span class="stat__value">18</span><span class="stat__mod">+4</span></div>
+            </div>
+            <div class="grid-auto">
+              <div class="card">
+                <div class="card__head"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><h3 class="card__title">Combate</h3></div>
+                <dl class="kv">
+                  <dt>PG máximos</dt><dd>36</dd>
+                  <dt>Ataque base</dt><dd>+3</dd>
+                  <dt>CA</dt><dd>14</dd>
+                </dl>
+                <p class="meta">PG: 6 × d4 al máximo + 6 × CON (+2). <span class="layer layer--asgoria"><svg class="icon" aria-hidden="true"><use href="#i-ansuz"/></svg>Asgoria</span></p>
+              </div>
+              <div class="card">
+                <div class="card__head"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><h3 class="card__title">Salvaciones</h3></div>
+                <dl class="kv">
+                  <dt>Fortaleza</dt><dd>+4</dd>
+                  <dt>Reflejos</dt><dd>+4</dd>
+                  <dt>Voluntad</dt><dd>+5</dd>
+                </dl>
+              </div>
+            </div>
+          </section>
+          <section class="sheet-section" id="habilidades" aria-labelledby="hab-h">
+            <div class="sheet-section__head"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><h2 class="h3" id="hab-h">Habilidades</h2></div>
+            <div class="table-wrap">
+              <table class="table table--dense">
+                <caption class="visually-hidden">Habilidades con rangos</caption>
+                <thead><tr><th scope="col">Habilidad</th><th scope="col">Atr.</th><th scope="col" class="num"><abbr title="Rangos">Rang.</abbr></th><th scope="col" class="num"><abbr title="Modificador">Mod.</abbr></th><th scope="col" class="num">Total</th></tr></thead>
+                <tbody><tr><th scope="row"><a class="row-link" href="#">Concentración</a></th><td class="subtle">CON</td><td class="num">9</td><td class="num">+2</td><td class="num total">11</td></tr><tr><th scope="row"><a class="row-link" href="#">Conocimiento de conjuros</a></th><td class="subtle">INT</td><td class="num">9</td><td class="num">+1</td><td class="num total">10</td></tr><tr><th scope="row"><a class="row-link" href="#">Persuadir</a></th><td class="subtle">CAR</td><td class="num">4</td><td class="num">+4</td><td class="num total">8</td></tr><tr><th scope="row"><a class="row-link" href="#">Engañar</a></th><td class="subtle">CAR</td><td class="num">3</td><td class="num">+4</td><td class="num total">7</td></tr><tr><th scope="row"><a class="row-link" href="#">Saber</a></th><td class="subtle">INT</td><td class="num">5</td><td class="num">+1</td><td class="num total">6</td></tr><tr><th scope="row"><a class="row-link" href="#">Descubrir</a></th><td class="subtle">SAB</td><td class="num">3</td><td class="num">+0</td><td class="num total">3</td></tr><tr><th scope="row"><a class="row-link" href="#">Escuchar</a></th><td class="subtle">SAB</td><td class="num">3</td><td class="num">+0</td><td class="num total">3</td></tr>
+                  <tr class="is-flagged"><th scope="row" colspan="2"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-alert-triangle"/></svg><span class="visually-hidden">Aviso: </span>Puntos repartidos</th><td class="num total">36</td><td colspan="2" class="num">de 33</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section class="sheet-section" id="dotes" aria-labelledby="dot-h">
+            <div class="sheet-section__head"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><h2 class="h3" id="dot-h">Dotes</h2></div>
+            <ul class="list" role="list"><li><a class="list-item" href="#"><svg class="icon list-item__icon" aria-hidden="true"><use href="#i-star"/></svg><span class="list-item__body"><span class="list-item__title">Invocar familiar</span><span class="list-item__meta">Hechicero 1 · clase</span></span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li><li><a class="list-item" href="#"><svg class="icon list-item__icon" aria-hidden="true"><use href="#i-star"/></svg><span class="list-item__body"><span class="list-item__title">Soltura con una escuela de magia (Evocación)</span><span class="list-item__meta">Nivel 1 · general</span></span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li><li><a class="list-item" href="#"><svg class="icon list-item__icon" aria-hidden="true"><use href="#i-star"/></svg><span class="list-item__body"><span class="list-item__title">Iniciativa mejorada</span><span class="list-item__meta">Nivel 1 · Humano · general</span></span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li><li><a class="list-item" href="#"><svg class="icon list-item__icon" aria-hidden="true"><use href="#i-star"/></svg><span class="list-item__body"><span class="list-item__title">Conjurar en combate</span><span class="list-item__meta">Nivel 3 · general</span></span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li><li><a class="list-item" href="#"><svg class="icon list-item__icon" aria-hidden="true"><use href="#i-star"/></svg><span class="list-item__body"><span class="list-item__title">Conjuro potenciado</span><span class="list-item__meta">Nivel 6 · metamágica</span></span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li></ul>
+          </section>
+          <section class="sheet-section" id="equipo" aria-labelledby="eq-h">
+            <div class="section-head"><div class="sheet-section__head"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg><h2 class="h3" id="eq-h">Equipo</h2></div><a class="btn btn--ghost" href="#">Inventario</a></div>
+            <ul class="list list--mobile" role="list" aria-label="Objetos equipados"><li><a class="list-item" href="#"><span class="list-item__body"><span class="eyebrow">Mano derecha</span><span class="list-item__title">Bastón</span></span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li><li><a class="list-item" href="#"><span class="list-item__body"><span class="eyebrow">Cuerpo</span><span class="list-item__title">Túnica</span></span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li><li><a class="list-item" href="#"><span class="list-item__body"><span class="eyebrow">Anillo izquierdo</span><span class="list-item__title">Anillo de protección +1</span><span class="list-item__meta">CA +1 (desvío)</span></span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li><li><a class="list-item" href="#"><span class="list-item__body"><span class="eyebrow">Cuello</span><span class="list-item__title">Amuleto de armadura natural +1</span><span class="list-item__meta">CA +1 (natural)</span></span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li></ul>
+            <div class="table-wrap table-wrap--desktop">
+              <table class="table table--dense">
+                <caption class="visually-hidden">Objetos equipados</caption>
+                <thead><tr><th scope="col">Hueco</th><th scope="col">Objeto</th><th scope="col">Efecto</th></tr></thead>
+                <tbody><tr><th scope="row" class="subtle">Mano derecha</th><td><a class="row-link" href="#">Bastón</a></td><td>—</td></tr><tr><th scope="row" class="subtle">Cuerpo</th><td><a class="row-link" href="#">Túnica</a></td><td>—</td></tr><tr><th scope="row" class="subtle">Anillo izquierdo</th><td><a class="row-link" href="#">Anillo de protección +1</a></td><td>CA +1 (desvío)</td></tr><tr><th scope="row" class="subtle">Cuello</th><td><a class="row-link" href="#">Amuleto de armadura natural +1</a></td><td>CA +1 (natural)</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+          <p class="meta">Valores de ejemplo para la maqueta: los calcula el motor (004) con las tablas del juego y las reglas de la casa.</p>
+        </main>
+      </div>
+    </div>
+    <nav class="bottom-nav" aria-label="Principal (móvil)"><ul><li><a href="shell-jugador.html"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Inicio</a></li><li><a href="personaje.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Personaje</a></li><li><a href="#"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Manuales</a></li><li><a href="#"><svg class="icon" aria-hidden="true"><use href="#i-hammer"/></svg>Oficios</a></li><li><a href="#"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>Novedades</a></li></ul></nav>
+
+  </body>
+</html>

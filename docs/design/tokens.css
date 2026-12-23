@@ -1,0 +1,268 @@
+/*
+ * Grimorio (Asgoria) · design tokens v2 ("Grimorio moderno").
+ * Source of truth for colors, type, spacing, radii, shadows, layers, breakpoints and touch size.
+ * The ONLY file in docs/design/ (and, after 003/T1, in apps/web/src/styles/) with raw hex values,
+ * sizes or media-query breakpoints. Documented in tokens.md; contrast measured in contraste.html.
+ *
+ * Themes: every color is written once with light-dark(LIGHT, DARK).
+ *   - No data-theme: follows prefers-color-scheme.
+ *   - [data-theme="dark"] / [data-theme="light"]: the user's explicit choice.
+ */
+
+:root {
+  color-scheme: light dark;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root {
+  /* ── Surfaces ─────────────────────────────────────────────── */
+  --color-bg: light-dark(#f4eee1, #0e1013); /* page: parchment by day, ink by night */
+  --color-surface: light-dark(#fffbf3, #15181d); /* cards, panels, header */
+  --color-surface-2: light-dark(#ece5d5, #1c2027); /* nested blocks, table headers */
+  --color-surface-3: light-dark(#e2d9c5, #262b34); /* hover, pressed */
+  --color-input: light-dark(#fffdf8, #111418); /* fields */
+  --color-backdrop: light-dark(rgb(31 27 20 / 55%), rgb(5 6 8 / 78%)); /* veil behind dialogs */
+
+  /* ── Borders ──────────────────────────────────────────────── */
+  --color-border: light-dark(#d6ccb6, #2c313a); /* decorative separators (no contrast requirement) */
+  --color-border-control: light-dark(#857a66, #77705f); /* fields, outline buttons: ≥ 3:1 */
+  --color-border-strong: light-dark(#5e5545, #a39a86); /* hover of a control border */
+
+  /* ── Text ─────────────────────────────────────────────────── */
+  --color-text: light-dark(#1f1b14, #ece5d6);
+  --color-text-muted: light-dark(#4a4337, #c2baa9); /* secondary lines, meta */
+  --color-text-subtle: light-dark(#625a4b, #a29a8a); /* hints, captions, placeholders */
+  --color-text-disabled: light-dark(#8f8676, #6b6559); /* disabled: exempt from AA, kept ≥ 2.5:1 */
+
+  /* ── Brass (brand accent) ─────────────────────────────────── */
+  --color-accent: light-dark(#7d5a12, #d4ab5c); /* primary fill, active marks */
+  --color-accent-hover: light-dark(#664909, #e4c07a);
+  --color-on-accent: light-dark(#fffaf0, #16120a); /* text on --color-accent */
+  --color-accent-text: light-dark(#6e4f0e, #e2bf78); /* links, active nav, brass text */
+  --color-accent-tint: light-dark(#f1e3c1, #2b2416); /* selected row, active nav background */
+  --color-focus: light-dark(#7a4a00, #f3d084); /* focus ring: ≥ 3:1 on every surface */
+  --color-mark-bg: light-dark(#f3d98f, #5b4a25); /* search highlight */
+  --color-mark-text: light-dark(#1f1b14, #fbe8bd);
+
+  /* ── Semantic ─────────────────────────────────────────────── */
+  --color-danger: light-dark(#a3271c, #f29685);
+  --color-danger-tint: light-dark(#fbe6e2, #2c1715);
+  --color-danger-border: light-dark(#c86a5f, #8d4a40);
+  --color-danger-fill: light-dark(#a3271c, #f08a78); /* danger button */
+  --color-on-danger: light-dark(#ffffff, #1b0b08);
+
+  --color-warning: light-dark(#7f4c00, #f2b860);
+  --color-warning-tint: light-dark(#fbeed3, #2b2111);
+  --color-warning-border: light-dark(#c4913c, #87652c);
+
+  --color-success: light-dark(#2c6631, #93cd8d);
+  --color-success-tint: light-dark(#e2f0df, #132417);
+  --color-success-border: light-dark(#6ea56f, #3f6d43);
+
+  --color-info: light-dark(#1d5794, #8bbcf2);
+  --color-info-tint: light-dark(#e1ecf8, #122030);
+  --color-info-border: light-dark(#6d98c9, #3c5f86);
+
+  /* ── Domain: visibility of a Grimorio entry ───────────────── */
+  /* "Solo DM": filled seal, lock icon. "Pública": outlined, eye icon. */
+  --color-vis-dm: #ffffff; /* text on the filled seal */
+  --color-vis-dm-bg: light-dark(#5b3aa8, #7b5fd0);
+  --color-vis-dm-tint: light-dark(#ede6fb, #221b35); /* banner background */
+  --color-vis-dm-text: light-dark(#4f2f9a, #c8b3ff); /* banner text and icon */
+  --color-vis-dm-border: light-dark(#8f74d6, #6f55b8);
+  --color-vis-public: light-dark(#17665d, #8fd5c8); /* text, icon and outline */
+  --color-vis-public-tint: light-dark(#dff1ee, #0f2528);
+  --color-vis-public-border: light-dark(#4d958b, #3d7c73);
+
+  /* ── Domain: rule layer ───────────────────────────────────── */
+  /* base = the game · asgoria = server change · manual = hand-made adjustment. Always with icon + text. */
+  --color-layer-base: light-dark(#434e5c, #b6c0cd);
+  --color-layer-base-bg: light-dark(#e8ecf1, #1b2129);
+  --color-layer-base-border: light-dark(#778596, #6b7584);
+  --color-layer-asgoria: light-dark(#2546a8, #93b4ff); /* glacier blue: its own hue, not the brass accent */
+  --color-layer-asgoria-bg: light-dark(#e3e9fb, #16203d);
+  --color-layer-asgoria-border: light-dark(#6a86d6, #5677d6);
+  --color-layer-manual: light-dark(#8a2468, #f1a6d6);
+  --color-layer-manual-bg: light-dark(#f8e2f0, #2c1727);
+  --color-layer-manual-border: light-dark(#b0598f, #a0629a);
+
+  /* ── Third party ──────────────────────────────────────────── */
+  --color-discord: #4752c4; /* Discord "blurple" hover tone: 6.4:1 with white (the brand #5865f2 gives a tight 4.6:1) */
+  --color-discord-hover: #3c45a5;
+  --color-on-discord: #ffffff;
+
+  --color-selection: light-dark(rgb(125 90 18 / 25%), rgb(212 171 92 / 32%));
+
+  /* ── Typography ───────────────────────────────────────────── */
+  --font-display: 'Cinzel Variable', 'Cinzel', 'Trajan Pro', Georgia, serif; /* titles and marks only */
+  --font-read: 'Literata Variable', 'Literata', Georgia, 'Times New Roman', serif; /* long text: lore, backstories */
+  --font-ui: 'IBM Plex Sans Variable', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; /* controls, tables, numbers */
+
+  --font-size-xs: 0.8125rem; /* 13 · eyebrows and key hints, uppercase, never running text */
+  --font-size-sm: 0.875rem; /* 14 · meta, captions, badges */
+  --font-size-md: 1rem; /* 16 · UI body, table cells, fields */
+  --font-size-lg: 1.125rem; /* 18 · reading text (serif), lead */
+  --font-size-xl: 1.3125rem; /* 21 · h3, card titles */
+  --font-size-2xl: 1.625rem; /* 26 · h2; h1 on mobile */
+  --font-size-3xl: 2.125rem; /* 34 · h1 on desktop */
+  --font-size-4xl: 2.75rem; /* 44 · brand on the login screen */
+  --font-size-stat: 1.75rem; /* 28 · ability scores and HP in the sheet */
+
+  /* Responsive roles (change in the breakpoints below) */
+  --font-size-h1: var(--font-size-2xl);
+  --font-size-h2: var(--font-size-xl);
+  --font-size-read: var(--font-size-lg);
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.2; /* display titles */
+  --line-height-ui: 1.45; /* controls, tables */
+  --line-height-read: 1.7; /* lore */
+
+  --letter-spacing-display: 0.04em;
+  --letter-spacing-caps: 0.08em; /* uppercase eyebrows */
+  --measure-read: 68ch; /* max line length of reading text */
+
+  /* ── Spacing (4 px grid) ──────────────────────────────────── */
+  --space-0-5: 0.125rem; /* 2 */
+  --space-1: 0.25rem; /* 4 */
+  --space-1-5: 0.375rem; /* 6 */
+  --space-2: 0.5rem; /* 8 */
+  --space-3: 0.75rem; /* 12 */
+  --space-4: 1rem; /* 16 */
+  --space-5: 1.25rem; /* 20 */
+  --space-6: 1.5rem; /* 24 */
+  --space-8: 2rem; /* 32 */
+  --space-10: 2.5rem; /* 40 */
+  --space-12: 3rem; /* 48 */
+  --space-16: 4rem; /* 64 */
+
+  /* ── Radii ────────────────────────────────────────────────── */
+  --radius-sm: 0.25rem; /* chips inside tables, kbd */
+  --radius-md: 0.5rem; /* buttons, fields */
+  --radius-lg: 0.75rem; /* cards, dialogs */
+  --radius-full: 62.5rem; /* pills, avatars */
+
+  /* ── Borders ──────────────────────────────────────────────── */
+  --border-width: 0.0625rem; /* 1 */
+  --border-width-strong: 0.125rem; /* 2 */
+  --border-width-accent: 0.1875rem; /* 3 · active nav bar, banner edge */
+  --focus-ring-width: 0.1875rem; /* 3 */
+  --focus-ring-offset: 0.125rem; /* 2 */
+  --underline-offset: 0.2em;
+
+  /* ── Shadows ──────────────────────────────────────────────── */
+  --shadow-1: 0 0.0625rem 0.125rem light-dark(rgb(60 45 20 / 12%), rgb(0 0 0 / 40%));
+  --shadow-2: 0 0.25rem 0.75rem light-dark(rgb(60 45 20 / 14%), rgb(0 0 0 / 45%));
+  --shadow-3: 0 1rem 3rem light-dark(rgb(60 45 20 / 22%), rgb(0 0 0 / 60%)); /* dialogs, palette */
+
+  /* ── Layers (z-index) ─────────────────────────────────────── */
+  --z-base: 0;
+  --z-sticky: 10; /* sticky section bar, table header */
+  --z-nav: 20; /* header, bottom nav, sidebar */
+  --z-popover: 30; /* character selector, menus */
+  --z-overlay: 40; /* backdrop */
+  --z-dialog: 50; /* dialogs, palette */
+  --z-toast: 60;
+
+  /* ── Touch and control sizes ──────────────────────────────── */
+  --tap-min: 2.75rem; /* 44 · every pressable target */
+  --control-height: 2.75rem; /* buttons and fields */
+  --row-height: 3.5rem; /* comfortable list row */
+  --row-height-dense: 2.25rem; /* dense table row (not pressable) */
+  --icon-sm: 1rem;
+  --icon-md: 1.25rem;
+  --icon-lg: 1.5rem;
+  --icon-stroke: 1.75;
+  --avatar-sm: 2rem;
+  --avatar-md: 2.5rem;
+
+  /* ── Layout ───────────────────────────────────────────────── */
+  --header-height: 3.5rem;
+  --bottom-nav-height: 4rem;
+  --sidebar-width: 16.5rem;
+  --content-max: 72rem;
+  --dialog-max: 36rem;
+  --palette-max: 40rem;
+  --palette-top: 12vh;
+  --card-min: 16rem; /* minimum column of auto-fill grids */
+  --stat-min: 6.5rem; /* minimum column of the ability score grid */
+  --aside-width: 18rem;
+  --page-padding: var(--space-4);
+  --main-padding-bottom: calc(var(--bottom-nav-height) + var(--space-8)); /* clears the bottom nav */
+
+  /* Responsive layout switches (change in the breakpoints below) */
+  --show-mobile: flex; /* bottom nav, mobile-only controls */
+  --show-mobile-inline: inline-flex;
+  --show-desktop: none; /* sidebar, desktop-only controls */
+  --show-desktop-inline: none;
+  --shell-columns: minmax(0, 1fr);
+  --split-columns: minmax(0, 1fr); /* content + aside */
+  --palette-offset: 0; /* full screen on mobile */
+  --palette-radius: 0;
+  --palette-height: 100%;
+  --palette-maxh: 100%;
+
+  /* ── Motion ───────────────────────────────────────────────── */
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ── Breakpoints (reference; media queries below repeat them, CSS cannot use var() there) ── */
+  --bp-md: 48em; /* 768 · tablets: two-column grids */
+  --bp-lg: 64em; /* 1024 · desktop shell: sidebar instead of bottom nav */
+  --bp-xl: 90em; /* 1440 · wider reading column and aside */
+}
+
+/* ── Breakpoints ────────────────────────────────────────────── */
+
+@media (min-width: 48em) {
+  :root {
+    --page-padding: var(--space-6);
+    --palette-offset: var(--palette-top);
+    --palette-radius: var(--radius-lg);
+    --palette-height: auto;
+    --palette-maxh: 76vh;
+  }
+}
+
+@media (min-width: 64em) {
+  :root {
+    --font-size-h1: var(--font-size-3xl);
+    --font-size-h2: var(--font-size-2xl);
+    --show-mobile: none;
+    --show-mobile-inline: none;
+    --show-desktop: flex;
+    --show-desktop-inline: inline-flex;
+    --shell-columns: var(--sidebar-width) minmax(0, 1fr);
+    --split-columns: minmax(0, 1fr) var(--aside-width);
+    --page-padding: var(--space-8);
+    --main-padding-bottom: var(--space-12);
+  }
+}
+
+@media (min-width: 90em) {
+  :root {
+    --font-size-read: 1.1875rem; /* 19 */
+    --aside-width: 20rem;
+  }
+}
+
+/* ── Reduced motion ─────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+  }
+}

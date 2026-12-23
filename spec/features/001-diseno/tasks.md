@@ -4,7 +4,7 @@ _Una tarea por sesión; cada una cumple la definición de hecho de `/CLAUDE.md`.
 
 | Estado | # | Tarea | Depende de | Playwright |
 |---|---|---|---|---|
-| [ ] | T1 | Diseño y design tokens | — | Sí |
+| [x] | T1 | Diseño y design tokens (23/12/2026; dirección visual aprobada por el humano el 23/12/2026) | — | Sí |
 | [ ] | T2 | Referencias visuales del resto de pantallas | T1 | Sí |
 
 ---

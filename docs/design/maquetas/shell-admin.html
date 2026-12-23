@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Inicio · admin · Grimorio · Maqueta</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../fuentes.css" />
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="../componentes.css" />
+    <script src="../demo.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="shell-admin.html"><svg class="icon" aria-hidden="true"><use href="#i-sigil"/></svg><span><span class="brand__name">Grimorio</span><span class="brand__sub">Asgoria</span></span></a>
+        <nav aria-label="Principal" class="stack stack--lg">
+          <ul class="nav-section list-reset" role="list"><li><a class="nav-link" href="shell-admin.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Inicio</a></li><li><a class="nav-link" href="personaje.html"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Mi personaje</a></li><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Manuales</a></li><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-hammer"/></svg>Oficios</a></li><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>Novedades<span class="nav-link__count">3</span></a></li></ul><div class="nav-section"><h2 class="eyebrow" id="nav-grimorio">Grimorio</h2><ul class="nav-section list-reset" role="list" aria-labelledby="nav-grimorio"><li><a class="nav-link" href="grimorio-lista.html"><svg class="icon" aria-hidden="true"><use href="#i-grimoire"/></svg>Todas las entradas<span class="nav-link__count">786</span></a></li><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-mask"/></svg>NPC<span class="nav-link__count">27</span></a></li><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-feather"/></svg>PJ del foro<span class="nav-link__count">741</span></a></li><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-scroll"/></svg>Lore<span class="nav-link__count">3</span></a></li><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Situación por regiones<span class="nav-link__count">7</span></a></li><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Zonas<span class="nav-link__count">7</span></a></li><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-claw"/></svg>Creador<span class="nav-link__count">1</span></a></li><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Personajes de jugadores</a></li></ul></div><div class="nav-section"><h2 class="eyebrow" id="nav-admin">Administración</h2><ul class="nav-section list-reset" role="list" aria-labelledby="nav-admin"><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Usuarios y acceso</a></li><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-scales"/></svg>Reglas y clases</a></li><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-hammer"/></svg>Oficios y recetas</a></li><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg>Reglas de la casa</a></li><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Importar PDF</a></li></ul></div>
+        </nav>
+        <div class="sidebar__foot">
+          <div class="menu-item"><span class="avatar">N</span><span class="char-select__text"><span class="char-select__name">Nobody</span><span class="char-select__sub">Rol: admin</span></span></div>
+          <a class="nav-link" href="entrar.html"><svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg>Salir</a>
+        </div>
+      </aside>
+      <div class="shell__main">
+        <header class="topbar">
+          <a class="topbar__brand btn btn--ghost btn--icon" href="shell-admin.html" aria-label="Grimorio · Inicio"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-sigil"/></svg></a>
+          <div class="char-select">
+            <button type="button" class="char-select__button" data-popover aria-controls="char-pop" aria-expanded="false" aria-haspopup="true">
+              <span class="avatar">EV</span>
+              <span class="char-select__text"><span class="char-select__name">Eirik Varg</span><span class="char-select__sub">Semiorco · Bárbaro 5</span></span>
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+              <span class="visually-hidden">· cambiar de personaje</span>
+            </button>
+            <div class="popover" id="char-pop" hidden>
+              <p class="eyebrow popover__label">Tus personajes</p>
+              <ul class="list-reset" role="list"><li><a class="menu-item" href="personaje.html" aria-current="true"><span class="avatar">EV</span><span class="char-select__text"><span class="char-select__name">Eirik Varg</span><span class="char-select__sub">Semiorco · Bárbaro 5</span></span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></a></li></ul>
+              <hr class="menu-sep" />
+              <a class="menu-item" href="#"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Nuevo personaje</a>
+              <a class="menu-item" href="#"><svg class="icon" aria-hidden="true"><use href="#i-level-up"/></svg>Dar de alta uno existente</a>
+            </div>
+          </div>
+          <span class="spacer"></span>
+          <button type="button" class="search-trigger" data-open-palette aria-label="Buscar" aria-keyshortcuts="Control+K"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="search-trigger__label">Buscar</span><kbd class="kbd">Ctrl K</kbd></button>
+          <button type="button" class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Cambiar de tema"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
+        </header>
+        <main id="main" class="page">
+          <header class="page-head">
+            <p class="eyebrow">Inicio · Administración</p>
+            <h1 class="h1">Administración</h1>
+            <p class="meta">Versión de las reglas: Asgoria 2026-12 · 3 usuarios activos</p>
+          </header>
+          <div class="grid-auto">
+            <section class="card" aria-labelledby="acc-h">
+              <div class="card__head"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg><h2 class="card__title" id="acc-h">Acceso</h2></div>
+              <p>Solo entra la <strong>lista blanca</strong>.</p>
+              <div class="cluster"><button type="button" class="btn btn--secondary" data-open-dialog="abrir-acceso">Abrir a miembros del servidor de Discord</button></div>
+            </section>
+            <section class="card" aria-labelledby="usr-h">
+              <div class="card__head"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><h2 class="card__title" id="usr-h">Usuarios</h2></div>
+              <dl class="kv"><dt>Nobody</dt><dd>admin</dd><dt>Zai</dt><dd>dm</dd><dt>Kmos</dt><dd>dm</dd></dl>
+            </section>
+          </div>
+          <div class="alert alert--warning"><svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg><div class="alert__body"><p class="alert__title">2 reglas con conflicto de capa</p><p>Un ajuste manual pisa un cambio de Asgoria que ha vuelto a cambiar en el hak. Revísalas antes de publicar la versión.</p></div></div>
+          <section class="stack" aria-labelledby="cam-h">
+            <div class="section-head"><h2 class="h3" id="cam-h"><svg class="icon" aria-hidden="true"><use href="#i-history"/></svg>Últimos cambios en reglas</h2><a href="#">Historial</a></div>
+            <div class="table-wrap">
+              <table class="table table--dense">
+                <caption class="visually-hidden">Últimos cambios en reglas y oficios</caption>
+                <thead><tr><th scope="col">Regla</th><th scope="col">Capa</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row"><a class="row-link" href="#">Círculo mágico: Gungnirsmerki</a></th><td><span class="layer layer--asgoria"><svg class="icon" aria-hidden="true"><use href="#i-ansuz"/></svg>Asgoria</span></td></tr>
+                  <tr><th scope="row"><a class="row-link" href="#">Tinta elemental</a></th><td><span class="layer layer--manual"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg>Ajuste manual</span></td></tr>
+                  <tr><th scope="row"><a class="row-link" href="#">Hechicero · progresión</a></th><td><span class="layer layer--base"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg>Base</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <nav class="bottom-nav" aria-label="Principal (móvil)"><ul><li><a href="shell-admin.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Inicio</a></li><li><a href="grimorio-lista.html"><svg class="icon" aria-hidden="true"><use href="#i-grimoire"/></svg>Grimorio</a></li><li><a href="personaje.html"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Personaje</a></li><li><a href="#"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg>Admin</a></li><li><button type="button" data-popover aria-controls="more-pop" aria-expanded="false" aria-haspopup="true"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg>Más</button><div class="popover popover--up" id="more-pop" hidden><ul class="list-reset" role="list"><li><a class="menu-item" href="#"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Manuales</a></li><li><a class="menu-item" href="#"><svg class="icon" aria-hidden="true"><use href="#i-hammer"/></svg>Oficios</a></li><li><a class="menu-item" href="#"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>Novedades</a></li><li><a class="menu-item" href="#"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Personajes de jugadores</a></li></ul></div></li></ul></nav>
+    <dialog class="dialog" id="abrir-acceso" aria-labelledby="abrir-h">
+      <form method="dialog">
+        <div class="dialog__head"><h2 class="dialog__title" id="abrir-h">¿Abrir el acceso?</h2><button class="btn btn--ghost btn--icon" value="cancel" aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+        <div class="dialog__body">
+          <p>Podrá entrar cualquier miembro del servidor de Discord de Asgoria, con el rol <strong>jugador</strong>. Hasta ahora solo entra la lista blanca.</p>
+          <div class="alert alert--warning"><svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg><p class="alert__title">Pendiente de la aprobación de Nobody</p></div>
+        </div>
+        <div class="dialog__foot"><button class="btn btn--ghost" value="cancel">Cancelar</button><button class="btn btn--primary" value="ok">Abrir el acceso</button></div>
+      </form>
+    </dialog>
+  </body>
+</html>

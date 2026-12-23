@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Referencia de diseño · Grimorio · Maqueta</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="fuentes.css" />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="componentes.css" />
+    <script src="demo.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <main class="docs" id="main">
+      <header class="page-head">
+        <p class="eyebrow">Asgoria · 001/T1</p>
+        <h1 class="h1">Grimorio · referencia de diseño</h1>
+        <p class="meta">Dirección «Grimorio moderno»: tinta y latón, Cinzel solo en títulos, Literata para leer, IBM Plex Sans para todo lo demás. Mobile-first (390 px) y escritorio (1280–1920 px), tema oscuro y claro con los mismos tokens.</p>
+        <div class="cluster"><button type="button" class="btn btn--secondary" data-theme-toggle aria-label="Cambiar de tema"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg>Cambiar de tema</button><span class="meta">El tema elegido se recuerda en todas las maquetas. También <code>?tema=claro</code> u <code>?tema=oscuro</code>.</span></div>
+      </header>
+      <section class="docs-section" aria-labelledby="base-h">
+        <h2 class="h2" id="base-h">Base</h2>
+        <div class="grid-auto">
+          <a class="card" href="tokens.md"><div class="card__head"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span class="card__title">tokens.md</span></div><p class="meta">Cada token, su custom property, la escala tipográfica, las reglas de uso y el contraste medido.</p></a>
+          <a class="card" href="tokens.css"><div class="card__head"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span class="card__title">tokens.css</span></div><p class="meta">Los tokens como custom properties, para copiar a apps/web (003/T1).</p></a>
+          <a class="card" href="componentes.html"><div class="card__head"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg><span class="card__title">Componentes</span></div><p class="meta">Botón, chip, pestañas, campo, select, buscador, lista, tarjeta, tabla densa, aviso, diálogo y distintivos, con estados.</p></a>
+          <a class="card" href="contraste.html"><div class="card__head"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg><span class="card__title">Contraste medido</span></div><p class="meta">Los 71 pares texto/fondo y de controles, medidos en el navegador en los dos temas.</p></a>
+        </div>
+      </section>
+      <section class="docs-section" aria-labelledby="maq-h">
+        <h2 class="h2" id="maq-h">Maquetas</h2>
+        <div class="grid-auto">
+          <a class="card" href="maquetas/shell-jugador.html"><div class="card__head"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span class="card__title">Shell · jugador</span></div><p class="meta">Navegación inferior en móvil, lateral en escritorio; selector de personaje y búsqueda siempre a mano.</p></a>
+          <a class="card" href="maquetas/shell-dm.html"><div class="card__head"><svg class="icon" aria-hidden="true"><use href="#i-grimoire"/></svg><span class="card__title">Shell · dm</span></div><p class="meta">Con el Grimorio y los personajes de los jugadores; «Más» en móvil.</p></a>
+          <a class="card" href="maquetas/shell-admin.html"><div class="card__head"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg><span class="card__title">Shell · admin</span></div><p class="meta">Administración: acceso, usuarios y reglas con su capa. Con diálogo de confirmación.</p></a>
+          <a class="card" href="maquetas/entrar.html"><div class="card__head"><svg class="icon" aria-hidden="true"><use href="#i-discord"/></svg><span class="card__title">Entrar con Discord</span></div><p class="meta">Pantalla de entrada.</p></a>
+          <a class="card" href="maquetas/entrar-sin-acceso.html"><div class="card__head"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span class="card__title">Sin acceso</span></div><p class="meta">«Tu cuenta aún no tiene acceso. Habla con un DM.»</p></a>
+          <a class="card" href="maquetas/palette.html"><div class="card__head"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="card__title">Palette Ctrl+K</span></div><p class="meta">Resultados agrupados por tipo; a pantalla completa en móvil. Flechas, Enter, Esc.</p></a>
+          <a class="card" href="maquetas/grimorio-lista.html"><div class="card__head"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span class="card__title">Grimorio · lista</span></div><p class="meta">Filtros por tipo y visibilidad; distintivo en cada fila.</p></a>
+          <a class="card" href="maquetas/grimorio-npc-solo-dm.html"><div class="card__head"><svg class="icon" aria-hidden="true"><use href="#i-mask"/></svg><span class="card__title">Grimorio · ficha solo DM</span></div><p class="meta">Lady Edith Lancet: sello, banda y diálogo para hacerla pública.</p></a>
+          <a class="card" href="maquetas/grimorio-situacion-publica.html"><div class="card__head"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg><span class="card__title">Grimorio · ficha pública</span></div><p class="meta">Situación de Loren: lectura larga en serif.</p></a>
+          <a class="card" href="maquetas/personaje.html"><div class="card__head"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span class="card__title">Mi personaje</span></div><p class="meta">Atributos, PG, ataque base, salvaciones, habilidades, dotes y equipo, con un aviso del motor.</p></a>
+        </div>
+      </section>
+      <section class="docs-section" aria-labelledby="cap-h">
+        <h2 class="h2" id="cap-h">Capturas</h2>
+        <p>En <a href="capturas/">capturas/</a>: cada maqueta a 390 y 1280 px, en oscuro y en claro (<code>nombre-ancho-tema.png</code>).</p>
+      </section>
+    </main>
+
+  </body>
+</html>

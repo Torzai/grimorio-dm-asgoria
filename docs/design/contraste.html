@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contraste medido · Grimorio</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="fuentes.css" />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="componentes.css" />
+    <script src="demo.js"></script>
+  </head>
+  <body>
+    <main class="docs">
+      <header class="page-head">
+        <a class="btn btn--ghost" href="index.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>Referencia de diseño</a>
+        <h1 class="h1">Contraste medido</h1>
+        <p class="meta">
+          Cada par se mide aquí, en el navegador: se pinta un elemento con el token en cada tema
+          (<code>[data-theme]</code>), se lee el color calculado y se aplica la fórmula de WCAG 2.2. El umbral es 4.5:1 para
+          texto, 3:1 para bordes de controles, foco y marcas no textuales. Lo deshabilitado queda exento (WCAG 1.4.3) y se
+          mide solo como referencia.
+        </p>
+        <p id="summary" class="h3" aria-live="polite">Midiendo…</p>
+      </header>
+
+      <div class="table-wrap">
+        <table class="table table--dense">
+          <thead>
+            <tr>
+              <th scope="col">Texto / primer plano</th>
+              <th scope="col">Fondo</th>
+              <th scope="col">Uso</th>
+              <th scope="col" class="num">Mín.</th>
+              <th scope="col" class="num">Oscuro</th>
+              <th scope="col" class="num">Claro</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+
+      <section class="docs-section">
+        <h2 class="h2">Markdown para tokens.md</h2>
+        <pre id="md" class="specimen"></pre>
+      </section>
+    </main>
+
+    <div id="probe-dark" data-theme="dark" aria-hidden="true"><span></span></div>
+    <div id="probe-light" data-theme="light" aria-hidden="true"><span></span></div>
+
+    <script>
+      // [foreground, background, use, threshold]
+      var T = 4.5;
+      var U = 3;
+      var D = 0; // disabled: informative
+      var PAIRS = [
+        ['text', 'bg', 'Texto principal', T],
+        ['text', 'surface', 'Texto principal', T],
+        ['text', 'surface-2', 'Texto principal', T],
+        ['text', 'surface-3', 'Texto en hover', T],
+        ['text', 'input', 'Valor de un campo', T],
+        ['text-muted', 'bg', 'Secundario', T],
+        ['text-muted', 'surface', 'Secundario', T],
+        ['text-muted', 'surface-2', 'Cabecera de tabla', T],
+        ['text-muted', 'surface-3', 'Secundario en hover', T],
+        ['text-subtle', 'bg', 'Pista, eyebrow', T],
+        ['text-subtle', 'surface', 'Pista, eyebrow', T],
+        ['text-subtle', 'surface-2', 'Pista sobre bloque', T],
+        ['text-subtle', 'surface-3', 'Pista en hover', T],
+        ['text-subtle', 'input', 'Placeholder', T],
+        ['accent-text', 'bg', 'Enlace', T],
+        ['accent-text', 'surface', 'Enlace, nav activa', T],
+        ['accent-text', 'surface-2', 'Enlace en bloque', T],
+        ['accent-text', 'accent-tint', 'Nav activa, chip activo', T],
+        ['text', 'accent-tint', 'Fila seleccionada', T],
+        ['text-muted', 'accent-tint', 'Meta en fila seleccionada', T],
+        ['on-accent', 'accent', 'Botón primario', T],
+        ['on-accent', 'accent-hover', 'Botón primario (hover)', T],
+        ['mark-text', 'mark-bg', 'Coincidencia de búsqueda', T],
+        ['danger', 'danger-tint', 'Aviso de error', T],
+        ['danger', 'surface', 'Mensaje de error de campo', T],
+        ['danger', 'bg', 'Mensaje de error de campo', T],
+        ['text', 'danger-tint', 'Cuerpo de aviso de error', T],
+        ['on-danger', 'danger-fill', 'Botón peligro', T],
+        ['on-danger', 'danger', 'Botón peligro (hover)', T],
+        ['warning', 'warning-tint', 'Aviso «no cuadra»', T],
+        ['warning', 'surface', 'Texto de aviso', T],
+        ['text', 'warning-tint', 'Cuerpo de aviso, fila marcada', T],
+        ['text-muted', 'warning-tint', 'Meta en fila marcada', T],
+        ['success', 'success-tint', 'Aviso de éxito', T],
+        ['success', 'surface', 'Texto de éxito', T],
+        ['text', 'success-tint', 'Cuerpo de aviso de éxito', T],
+        ['info', 'info-tint', 'Aviso informativo', T],
+        ['info', 'surface', 'Texto informativo', T],
+        ['text', 'info-tint', 'Cuerpo de aviso informativo', T],
+        ['vis-dm', 'vis-dm-bg', 'Distintivo «Solo DM»', T],
+        ['vis-dm-text', 'vis-dm-tint', 'Banda «Solo DM»', T],
+        ['vis-public', 'vis-public-tint', 'Distintivo y banda «Pública»', T],
+        ['vis-public', 'surface', 'Texto «Pública»', T],
+        ['layer-base', 'layer-base-bg', 'Capa base', T],
+        ['layer-asgoria', 'layer-asgoria-bg', 'Capa Asgoria', T],
+        ['layer-asgoria', 'surface', 'Capa Asgoria sobre tarjeta', T],
+        ['layer-asgoria', 'surface-3', 'Capa Asgoria en fila con hover', T],
+        ['layer-manual', 'layer-manual-bg', 'Capa ajuste manual', T],
+        ['on-discord', 'discord', 'Entrar con Discord', T],
+        ['on-discord', 'discord-hover', 'Entrar con Discord (hover)', T],
+        ['border-control', 'bg', 'Borde de control', U],
+        ['border-control', 'surface', 'Borde de control', U],
+        ['border-control', 'surface-2', 'Borde de control', U],
+        ['border-control', 'input', 'Borde de campo', U],
+        ['border-strong', 'surface-3', 'Borde en hover', U],
+        ['accent', 'surface', 'Borde de chip activo, barra de nav', U],
+        ['accent', 'accent-tint', 'Barra de selección', U],
+        ['danger', 'input', 'Borde de campo con error', U],
+        ['warning', 'surface', 'Borde de atributo marcado', U],
+        ['vis-dm-bg', 'surface', 'Sello «Solo DM» sobre tarjeta', U],
+        ['vis-dm-bg', 'bg', 'Sello «Solo DM» sobre página', U],
+        ['vis-public-border', 'surface', 'Contorno «Pública»', U],
+        ['layer-base-border', 'surface', 'Contorno capa base', U],
+        ['layer-asgoria-border', 'surface', 'Contorno capa Asgoria', U],
+        ['layer-manual-border', 'surface', 'Contorno capa manual', U],
+        ['focus', 'bg', 'Anillo de foco', U],
+        ['focus', 'surface', 'Anillo de foco', U],
+        ['focus', 'surface-2', 'Anillo de foco', U],
+        ['focus', 'surface-3', 'Anillo de foco', U],
+        ['focus', 'accent-tint', 'Anillo de foco', U],
+        ['text-disabled', 'surface-2', 'Deshabilitado (exento)', D],
+      ];
+
+      function parse(rgb) {
+        var m = rgb.match(/[\d.]+/g).map(Number);
+        return m.slice(0, 3);
+      }
+
+      function lum(c) {
+        var a = c.map(function (v) {
+          v /= 255;
+          return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
+      }
+
+      function ratio(a, b) {
+        var l1 = lum(a);
+        var l2 = lum(b);
+        return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      }
+
+      function read(theme, token) {
+        var span = document.querySelector('#probe-' + theme + ' span');
+        span.style.color = 'var(--color-' + token + ')';
+        return parse(getComputedStyle(span).color);
+      }
+
+      function toHex(c) {
+        return (
+          '#' +
+          c
+            .map(function (v) {
+              return Math.round(v).toString(16).padStart(2, '0');
+            })
+            .join('')
+        );
+      }
+
+      var results = PAIRS.map(function (p) {
+        var r = {};
+        ['dark', 'light'].forEach(function (th) {
+          var fg = read(th, p[0]);
+          var bg = read(th, p[1]);
+          r[th] = { ratio: ratio(fg, bg), fg: toHex(fg), bg: toHex(bg) };
+        });
+        return { fg: p[0], bg: p[1], use: p[2], min: p[3], dark: r.dark, light: r.light };
+      });
+
+      var fails = 0;
+      var rows = document.getElementById('rows');
+      var md = ['| Primer plano | Fondo | Uso | Mín. | Oscuro | Claro |', '|---|---|---|--:|--:|--:|'];
+      results.forEach(function (r) {
+        var tr = document.createElement('tr');
+        function cell(x) {
+          var ok = r.min === 0 || x.ratio >= r.min;
+          if (!ok) fails++;
+          return '<td class="num ' + (ok ? 'pass' : 'fail') + '">' + x.ratio.toFixed(2) + '</td>';
+        }
+        tr.innerHTML =
+          '<td><code>--color-' + r.fg + '</code></td><td><code>--color-' + r.bg + '</code></td><td>' + r.use +
+          '</td><td class="num">' + (r.min ? r.min + ':1' : 'exento') + '</td>' + cell(r.dark) + cell(r.light);
+        rows.appendChild(tr);
+        md.push(
+          '| `' + r.fg + '` | `' + r.bg + '` | ' + r.use + ' | ' + (r.min ? r.min + ':1' : 'exento') + ' | ' +
+            r.dark.ratio.toFixed(2) + ' | ' + r.light.ratio.toFixed(2) + ' |'
+        );
+      });
+      document.getElementById('md').textContent = md.join('\n');
+      document.getElementById('summary').textContent =
+        results.length + ' pares medidos en dos temas · ' + (fails ? fails + ' por debajo del umbral' : 'todos cumplen');
+      window.__contrast = { results: results, fails: fails };
+    </script>
+  </body>
+</html>

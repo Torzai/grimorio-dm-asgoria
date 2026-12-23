@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Inicio · jugador · Grimorio · Maqueta</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../fuentes.css" />
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="../componentes.css" />
+    <script src="../demo.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="shell-jugador.html"><svg class="icon" aria-hidden="true"><use href="#i-sigil"/></svg><span><span class="brand__name">Grimorio</span><span class="brand__sub">Asgoria</span></span></a>
+        <nav aria-label="Principal" class="stack stack--lg">
+          <ul class="nav-section list-reset" role="list"><li><a class="nav-link" href="shell-jugador.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Inicio</a></li><li><a class="nav-link" href="personaje.html"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Mi personaje</a></li><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Manuales</a></li><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-hammer"/></svg>Oficios</a></li><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>Novedades<span class="nav-link__count">3</span></a></li></ul>
+        </nav>
+        <div class="sidebar__foot">
+          <div class="menu-item"><span class="avatar">H</span><span class="char-select__text"><span class="char-select__name">Halvard</span><span class="char-select__sub">Rol: jugador</span></span></div>
+          <a class="nav-link" href="entrar.html"><svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg>Salir</a>
+        </div>
+      </aside>
+      <div class="shell__main">
+        <header class="topbar">
+          <a class="topbar__brand btn btn--ghost btn--icon" href="shell-jugador.html" aria-label="Grimorio · Inicio"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-sigil"/></svg></a>
+          <div class="char-select">
+            <button type="button" class="char-select__button" data-popover aria-controls="char-pop" aria-expanded="false" aria-haspopup="true">
+              <span class="avatar">YH</span>
+              <span class="char-select__text"><span class="char-select__name">Ylva Hrafnsdóttir</span><span class="char-select__sub">Humana · Hechicera 6</span></span>
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+              <span class="visually-hidden">· cambiar de personaje</span>
+            </button>
+            <div class="popover" id="char-pop" hidden>
+              <p class="eyebrow popover__label">Tus personajes</p>
+              <ul class="list-reset" role="list"><li><a class="menu-item" href="personaje.html" aria-current="true"><span class="avatar">YH</span><span class="char-select__text"><span class="char-select__name">Ylva Hrafnsdóttir</span><span class="char-select__sub">Humana · Hechicera 6</span></span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></a></li><li><a class="menu-item" href="personaje.html"><span class="avatar">TO</span><span class="char-select__text"><span class="char-select__name">Torvald Ormsson</span><span class="char-select__sub">Enano · Guerrero 3 · alta</span></span></a></li></ul>
+              <hr class="menu-sep" />
+              <a class="menu-item" href="#"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Nuevo personaje</a>
+              <a class="menu-item" href="#"><svg class="icon" aria-hidden="true"><use href="#i-level-up"/></svg>Dar de alta uno existente</a>
+            </div>
+          </div>
+          <span class="spacer"></span>
+          <button type="button" class="search-trigger" data-open-palette aria-label="Buscar" aria-keyshortcuts="Control+K"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="search-trigger__label">Buscar</span><kbd class="kbd">Ctrl K</kbd></button>
+          <button type="button" class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Cambiar de tema"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
+        </header>
+        <main id="main" class="page">
+          <header class="page-head">
+            <p class="eyebrow">Inicio</p>
+            <h1 class="h1">Ylva Hrafnsdóttir</h1>
+            <p class="meta">Humana · Hechicera 6 · Neutral buena · Odín</p>
+          </header>
+          <div class="grid-auto">
+            <section class="card" aria-labelledby="pj-h">
+              <div class="card__head"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><h2 class="card__title" id="pj-h">Mi personaje</h2></div>
+              <dl class="kv">
+                <dt>PG máximos</dt><dd>36</dd>
+                <dt>Ataque base</dt><dd>+3</dd>
+                <dt>Salvaciones (Fort / Ref / Vol)</dt><dd>+4 / +4 / +5</dd>
+              </dl>
+              <div class="alert alert--warning"><svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg><p class="alert__title">1 aviso del motor</p><p class="alert__body">Habilidades: repartes 36 puntos y te corresponden 33.</p></div>
+              <div class="cluster"><a class="btn btn--primary" href="personaje.html">Ver ficha</a><a class="btn btn--secondary" href="#"><svg class="icon" aria-hidden="true"><use href="#i-level-up"/></svg>Subir de nivel</a></div>
+            </section>
+            <section class="card" aria-labelledby="of-h">
+              <div class="card__head"><svg class="icon" aria-hidden="true"><use href="#i-hammer"/></svg><h2 class="card__title" id="of-h">Encantamiento</h2></div>
+              <p class="meta">Pergaminos, tintas, círculos mágicos, runas, transmutaciones y piedras de encantamiento.</p>
+              <dl class="kv"><dt>Recetas a tu alcance</dt><dd>4</dd><dt>Puedes fabricar ahora</dt><dd>1</dd></dl>
+              <div class="cluster"><a class="btn btn--secondary" href="#">¿Qué puedo fabricar?</a></div>
+            </section>
+          </div>
+
+          <section class="stack" aria-labelledby="nov-h">
+            <div class="section-head"><h2 class="h3" id="nov-h"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>Novedades</h2><a href="#">Ver todas</a></div>
+            <ul class="list" role="list">
+              <li><a class="list-item" href="#"><svg class="icon list-item__icon" aria-hidden="true"><use href="#i-hammer"/></svg><span class="list-item__body"><span class="list-item__title">Encantamiento: nueva receta «Círculo mágico: Aegishjálmur»</span><span class="list-item__meta">Oficios · nivel 6 · CD 22 · hace 2 días</span></span><span class="list-item__trail"><span class="layer layer--asgoria"><svg class="icon" aria-hidden="true"><use href="#i-ansuz"/></svg>Asgoria</span></span></a></li>
+              <li><a class="list-item" href="#"><svg class="icon list-item__icon" aria-hidden="true"><use href="#i-hammer"/></svg><span class="list-item__body"><span class="list-item__title">Encantamiento: «Tinta elemental» pide Polvo elemental</span><span class="list-item__meta">Oficios · nivel 4 · CD 18 · hace 5 días</span></span><span class="list-item__trail"><span class="layer layer--manual"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg>Ajuste manual</span></span></a></li>
+              <li><a class="list-item" href="#"><svg class="icon list-item__icon" aria-hidden="true"><use href="#i-sliders"/></svg><span class="list-item__body"><span class="list-item__title">Regla de la casa: PG al máximo en cada nivel</span><span class="list-item__meta">Reglas de la casa · hace 1 semana</span></span><span class="list-item__trail"><span class="layer layer--asgoria"><svg class="icon" aria-hidden="true"><use href="#i-ansuz"/></svg>Asgoria</span></span></a></li>
+            </ul>
+          </section>
+          <section class="stack" aria-labelledby="man-h">
+            <h2 class="h3" id="man-h">Manuales</h2>
+            <div class="chip-row">
+              <a class="chip" href="#">Clases</a><a class="chip" href="#">Dotes</a><a class="chip" href="#">Habilidades</a><a class="chip" href="#">Razas</a><a class="chip" href="#">Conjuros</a><a class="chip" href="#">Objetos base</a>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <nav class="bottom-nav" aria-label="Principal (móvil)"><ul><li><a href="shell-jugador.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Inicio</a></li><li><a href="personaje.html"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Personaje</a></li><li><a href="#"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Manuales</a></li><li><a href="#"><svg class="icon" aria-hidden="true"><use href="#i-hammer"/></svg>Oficios</a></li><li><a href="#"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>Novedades</a></li></ul></nav>
+
+  </body>
+</html>

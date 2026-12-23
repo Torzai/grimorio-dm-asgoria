@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Sin acceso · Grimorio · Maqueta</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../fuentes.css" />
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="../componentes.css" />
+    <script src="../demo.js"></script>
+  </head>
+  <body>
+    <main class="login" id="main">
+      <div class="login__card">
+        <div class="login__mark">
+          <svg class="icon" aria-hidden="true"><use href="#i-sigil"/></svg>
+          <h1 class="login__title">Grimorio</h1>
+          <p class="eyebrow">Asgoria · Neverwinter Nights</p>
+        </div>
+        <div class="login__account"><span class="avatar avatar--md">H</span><span class="char-select__text"><span class="char-select__name">Halvard</span><span class="char-select__sub">Conectado con Discord</span></span></div>
+        <div class="alert alert--warning" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><div class="alert__body"><p class="alert__title">Tu cuenta aún no tiene acceso. Habla con un DM.</p><p>Por ahora solo entra la lista blanca. Cuando un DM te dé acceso, vuelve a entrar.</p></div></div>
+        <div class="stack stack--sm">
+          <a class="btn btn--secondary btn--block" href="entrar.html"><svg class="icon" aria-hidden="true"><use href="#i-discord"/></svg>Entrar con otra cuenta</a>
+          <a class="btn btn--ghost btn--block" href="entrar.html"><svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg>Salir</a>
+        </div>
+      </div>
+      <button type="button" class="btn btn--ghost btn--icon login__theme" data-theme-toggle aria-label="Cambiar de tema"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
+    </main>
+  </body>
+</html>
