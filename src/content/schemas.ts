@@ -78,6 +78,12 @@ function integer(field: string, min: number) {
     .min(min, { error: `'${field}' no puede ser menor que ${min}` });
 }
 
+function number(field: string, min: number) {
+  return z
+    .number({ error: expected(`'${field}'`, field, 'un número') })
+    .min(min, { error: `'${field}' no puede ser menor que ${min}` });
+}
+
 function boolean(field: string) {
   return z.boolean({ error: expected(`'${field}'`, field, 'true o false') });
 }
@@ -174,7 +180,62 @@ const grupoSchema = z.object(
   { error: expected('cada grupo', 'grupos', 'un bloque con nombre y recetas') },
 );
 
-export const PJ_ESTADOS = ['activo', 'inactivo', 'retirado', 'muerto'] as const;
+/**
+ * A blueprint of the DM client's Creator palette, as the palette lists it. `nombre` is copied as
+ * the game shows it, final dot included ('Caballo.'): it tells apart blueprints with one name.
+ */
+const blueprintSchema = z.object(
+  {
+    nombre: text('nombre'),
+    faccion: text('faccion'),
+    grupo: text('grupo').optional(),
+    cr: number('cr', 0).optional(),
+    /** How many identical blueprints the palette has under this name. */
+    variantes: integer('variantes', 2).optional(),
+    /** The line came cut off in the capture: grupo and/or cr are missing. */
+    incompleto: boolean('incompleto').optional(),
+    nota: text('nota').optional(),
+  },
+  {
+    error: expected(
+      'cada blueprint',
+      'blueprints',
+      'un bloque con nombre y faccion, p. ej. { nombre: Lobo, faccion: Hostil, cr: 1 }',
+    ),
+  },
+);
+
+const BLUEPRINT_LIST_ERROR = expected("'blueprints'", 'blueprints', LIST_HINT);
+const CATEGORIA_ERROR = expected(
+  'cada categoría',
+  'categorias',
+  'un bloque con nombre y blueprints (o subcategorias)',
+);
+
+/** A folder of the palette: its blueprints and, inside, more folders of the same shape. */
+interface CategoriaShape {
+  nombre: string;
+  subcategorias?: CategoriaShape[];
+  blueprints?: z.infer<typeof blueprintSchema>[];
+}
+
+const categoriaSchema: z.ZodType<CategoriaShape> = z.object(
+  {
+    nombre: text('nombre'),
+    get subcategorias() {
+      return z
+        .array(categoriaSchema, {
+          error: expected("'subcategorias'", 'subcategorias', LIST_HINT),
+        })
+        .optional();
+    },
+    // Optional: a folder may hold only folders.
+    blueprints: z.array(blueprintSchema, { error: BLUEPRINT_LIST_ERROR }).optional(),
+  },
+  { error: CATEGORIA_ERROR },
+);
+
+export const PJ_ESTADOS =['activo', 'inactivo', 'retirado', 'muerto'] as const;
 const MAX_CLASES = 3;
 
 const commonShape = {
@@ -255,14 +316,6 @@ export const entrySchemas = {
     hilo: webAddress('hilo'),
     ...importedShape,
   }),
-  varita: z.object({
-    type: z.literal('varita'),
-    ...commonShape,
-    cargas: integer('cargas', 0).optional(),
-    nivel_lanzador: integer('nivel_lanzador', 1).optional(),
-    recarga: boolean('recarga').optional(),
-    uso: text('uso').optional(),
-  }),
   oficio: z.object({
     type: z.literal('oficio'),
     ...commonShape,
@@ -274,18 +327,27 @@ export const entrySchemas = {
       .array(habilidadSchema, { error: expected("'habilidades'", 'habilidades', LIST_HINT) })
       .optional(),
   }),
+  creador: z.object({
+    type: z.literal('creador'),
+    ...commonShape,
+    /**
+     * The fixed folders of the palette before its categories: the palette's tab first, then the
+     * folders opened with '+' ([Creatures, Custom, Asgoria, Monsters]).
+     */
+    raiz: textList('raiz').min(1, { error: "'raiz' necesita al menos la pestaña de la paleta" }),
+    /** Where the blueprints were copied from: 'Capturas del Creator, 2026-10-23'. */
+    fuente: text('fuente'),
+    /** The folders of the palette under the root; creador.ts derives the tree and the routes. */
+    categorias: z.array(categoriaSchema, {
+      error: expected("'categorias'", 'categorias', LIST_HINT),
+    }),
+  }),
   comando: z.object({
     type: z.literal('comando'),
     ...commonShape,
     sintaxis: text('sintaxis'),
     ejemplo: text('ejemplo').optional(),
     ambito: oneOf('ambito', ['jugador', 'dm']),
-  }),
-  herramienta: z.object({
-    type: z.literal('herramienta'),
-    ...commonShape,
-    uso: text('uso').optional(),
-    donde: text('donde').optional(),
   }),
   sesion: z.object({
     type: z.literal('sesion'),
@@ -305,10 +367,9 @@ export const entryFrontmatterSchema = z.discriminatedUnion(
     entrySchemas.zona,
     entrySchemas.lore,
     entrySchemas.cronica,
-    entrySchemas.varita,
     entrySchemas.oficio,
+    entrySchemas.creador,
     entrySchemas.comando,
-    entrySchemas.herramienta,
     entrySchemas.sesion,
   ],
   {

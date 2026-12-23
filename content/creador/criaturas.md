@@ -1,0 +1,203 @@
+---
+type: creador
+title: Criaturas
+raiz: [Creatures, Custom, Asgoria, Monsters]
+fuente: Capturas del Creator, 2026-10-23
+categorias:
+- nombre: Aberrations
+  blueprints:
+  - {nombre: Abominacion, faccion: Hostil, grupo: Bestia, cr: 9}
+  - {nombre: Abominacion, faccion: Hostil, grupo: Bestia, cr: 11}
+  - {nombre: Abominacion Pequeña, faccion: Hostil, grupo: Bestia, cr: 5}
+  - {nombre: Blasfemia Tortuosa, faccion: Hostil, grupo: Bestia, cr: 10}
+  - {nombre: Contemplador, faccion: Hostil, grupo: Bestia, cr: 13}
+  - {nombre: Contemplador., faccion: Hostil, grupo: Bestia, cr: 14}
+  - {nombre: Gauth, faccion: Hostil, grupo: Bestia, cr: 8}
+  - {nombre: Meenlock, faccion: Hostil, grupo: Bestia, cr: 9}
+  - {nombre: Meenlock en el Agua, faccion: Hostil, grupo: Bestia, cr: 11}
+  - {nombre: Meenlock Pequeño, faccion: Hostil, grupo: Bestia, cr: 6}
+  - {nombre: Mole Sombría, faccion: Hostil, grupo: Bestia, cr: 10}
+- nombre: Animals
+  blueprints:
+  - {nombre: Águila, faccion: Hostil, grupo: Animal Predador, cr: 1}
+  - {nombre: Águila Gigante, faccion: Hostil, grupo: Animal Predador, cr: 3}
+  - {nombre: Águila Legendaria del Bosque, faccion: Neutral auténtico, incompleto: true}
+  - {nombre: Águila Terrible, faccion: Hostil, grupo: Animal Predador, cr: 1}
+  - {nombre: Alce, faccion: Animal, grupo: Agresivo, cr: 4}
+  - {nombre: Alce Legendario del Bosque, faccion: Neutral auténtico, incompleto: true}
+  - {nombre: Ardilla, faccion: Animal, grupo: Pacifico, cr: 0}
+  - {nombre: Barracuda, faccion: Animal, grupo: Agresivo, cr: 3}
+  - {nombre: Bisonte, faccion: Animal, grupo: Agresivo, cr: 7}
+  - {nombre: Bonobo, faccion: Animal, grupo: Pacifico, cr: 0}
+  - {nombre: Buey, faccion: Animal, grupo: Pacifico, cr: 2}
+  - {nombre: Buey, faccion: Neutral auténtico, cr: 3}
+  - {nombre: Buey., faccion: Neutral auténtico, cr: 2, variantes: 2}
+  - {nombre: Caballo, faccion: Animal, grupo: Pacifico, cr: 1, variantes: 3}
+  - {nombre: Caballo Blanco, faccion: Animal, grupo: Pacifico, cr: 3}
+  - {nombre: Caballo de Guerra, faccion: Animal, grupo: Pacifico, cr: 3}
+  - {nombre: Caballo Gris, faccion: Animal, grupo: Pacifico, cr: 3}
+  - {nombre: Caballo Manchado, faccion: Animal, grupo: Pacifico, cr: 3}
+  - {nombre: Caballo Marrón, faccion: Animal, grupo: Pacifico, cr: 3}
+  - {nombre: Caballo Negro, faccion: Animal, grupo: Pacifico, cr: 3}
+  - {nombre: Caballo., faccion: Animal, grupo: Pacifico, cr: 1, variantes: 5}
+  - {nombre: Cabra, faccion: Animal, grupo: Pacifico, cr: 0}
+  - {nombre: Cabra Montañesa, faccion: Animal, grupo: Neutral, cr: 2}
+  - {nombre: Camello, faccion: Animal, grupo: Pacifico, cr: 2}
+  - {nombre: Cangrejo Azul, faccion: Animal, grupo: Pacifico, cr: 1}
+  - {nombre: Cangrejo Azul Gigante, faccion: Hostil, grupo: Animal Predador, incompleto: true}
+  - {nombre: Cangrejo Rojo, faccion: Animal, grupo: Agresivo, cr: 2}
+  - {nombre: Cangrejo Rojo Gigante, faccion: Hostil, grupo: Animal Predador, incompleto: true}
+  - {nombre: Cerdo, faccion: Animal, grupo: Pacifico, cr: 0}
+  - {nombre: Cerdo., faccion: Animal, grupo: Pacifico, cr: 1}
+  - {nombre: Chacal, faccion: Hostil, grupo: Animal Predador, cr: 6}
+  - {nombre: Chacal Rabioso, faccion: Hostil, grupo: Animal Predador, cr: 7}
+  - {nombre: Chacal Terrible, faccion: Hostil, grupo: Animal Predador, cr: 8}
+  - {nombre: Cobra, faccion: Animal, grupo: Agresivo, cr: 10}
+  - {nombre: Cobra pequeña, faccion: Animal, grupo: Agresivo, cr: 5}
+  - {nombre: Cocodrilo, faccion: Hostil, grupo: Animal Predador, cr: 9}
+  - {nombre: Comadreja, faccion: Animal, grupo: Pacifico, cr: 0}
+  - {nombre: Conejo, faccion: Animal, grupo: Pacifico, cr: 0}
+  - {nombre: Crebain, faccion: Animal, grupo: Agresivo, cr: 2}
+  - {nombre: Crebain Grande, faccion: Animal, grupo: Agresivo, cr: 2}
+  - {nombre: Cría de Oso Estepario, faccion: Hostil, grupo: Animal Predador, incompleto: true}
+  - {nombre: Cuervo, faccion: Animal, grupo: Neutral, cr: 0}
+  - {nombre: Elefante, faccion: Animal, grupo: Pacifico, cr: 14}
+  - {nombre: Gacela, faccion: Animal, grupo: Pacifico, cr: 0}
+  - {nombre: Gallina, faccion: Animal, grupo: Pacifico, cr: 0}
+  - {nombre: Ganso, faccion: Animal, grupo: Pacifico, cr: 0}
+  - {nombre: Gato, faccion: Animal, grupo: Pacifico, cr: 1}
+  - {nombre: Gato, faccion: Animal, grupo: Pacifico, cr: 0}
+  - {nombre: Gato, faccion: Animal, grupo: Pacifico, cr: 1}
+  - {nombre: Gaviota, faccion: Animal, grupo: Pacifico, cr: 0}
+  - {nombre: Jabalí, faccion: Hostil, grupo: Animal Predador, cr: 6}
+  - {nombre: Jabalí de las Montañas, faccion: Hostil, grupo: Animal Predador, incompleto: true}
+  - {nombre: Jabalí Legendario del Bosque, faccion: Neutral auténtico, incompleto: true}
+  - {nombre: Jabalí Pequeño, faccion: Animal, grupo: Agresivo, cr: 2}
+  - {nombre: Leopardo, faccion: Hostil, grupo: Animal Predador, cr: 4}
+  - {nombre: Leopardo de las Nieves, faccion: Hostil, grupo: Animal Predador, incompleto: true}
+  - {nombre: Lince, faccion: Animal, grupo: Agresivo, cr: 2}
+  - {nombre: Lobo, faccion: Hostil, grupo: Animal Predador, cr: 1}
+  - {nombre: Lobo Blanco, faccion: Hostil, grupo: Animal Predador, cr: 2}
+  - {nombre: Lobo Invernal, faccion: Hostil, grupo: Animal Predador, cr: 6}
+  - {nombre: Lobo Legendario, faccion: Hostil, grupo: Animal Predador, cr: 12}
+  - {nombre: Lobo Legendario del Bosque, faccion: Neutral auténtico, incompleto: true}
+  - {nombre: Lobo Lider de la Manada, faccion: Hostil, grupo: Animal Predador, incompleto: true}
+  - {nombre: Lobo Pardo, faccion: Hostil, grupo: Animal Predador, cr: 5}
+  - {nombre: Lobo Terrible, faccion: Hostil, grupo: Animal Predador, cr: 5}
+  - {nombre: Mamut, faccion: Animal, grupo: Agresivo, cr: 14}
+  - {nombre: Mapache, faccion: Animal, grupo: Neutral, cr: 1}
+  - {nombre: Medusa, faccion: Animal, grupo: Neutral, cr: 2}
+  - {nombre: Mono, faccion: Animal, grupo: Pacifico, cr: 0}
+  - {nombre: Murciélago, faccion: Neutral > Hostil, cr: 0}
+  - {nombre: Murciélago Vampiro, faccion: Hostil, grupo: Animal Predador, incompleto: true}
+  - {nombre: Osezno Negro, faccion: Animal, grupo: Neutral, cr: 1}
+  - {nombre: Osezno Pardo, faccion: Animal, grupo: Neutral, cr: 1}
+  - {nombre: Oso Blanco, faccion: Hostil, grupo: Animal Estepas, cr: 7}
+  - {nombre: Oso Blanco agresivo, faccion: Hostil, grupo: Animal Estepas, incompleto: true}
+  - {nombre: Oso Estepario, faccion: Hostil, grupo: Animal Estepas, cr: 14}
+  - {nombre: Oso Estepario Legendario, faccion: Hostil, grupo: Animal Predador, incompleto: true}
+  - {nombre: Oso Legendario, faccion: Hostil, grupo: Animal Predador, cr: 14}
+  - {nombre: Oso Legendario del Bosque, faccion: Neutral auténtico, incompleto: true}
+  - {nombre: Oso Lider de la Manada, faccion: Hostil, grupo: Animal Predador, incompleto: true}
+  - {nombre: Oso Negro, faccion: Animal, grupo: Agresivo, cr: 5}
+  - {nombre: Oso Negro Pequeño, faccion: Animal, grupo: Agresivo, cr: 3}
+  - {nombre: Oso Pardo, faccion: Hostil, grupo: Animal Predador, cr: 7}
+  - {nombre: Oso Pardo Anciano, faccion: Hostil, grupo: Animal Predador, incompleto: true}
+  - {nombre: Oso Pardo Joven, faccion: Hostil, grupo: Animal Predador, cr: 6}
+  - {nombre: Oso Terrible, faccion: Hostil, grupo: Animal Predador, cr: 8}
+  - {nombre: Oso Terrible Enfurecido, faccion: Hostil, grupo: Animal Predador, incompleto: true}
+  - {nombre: Oso Terrible., faccion: Hostil, grupo: Animal Predador, cr: 8}
+  - {nombre: Oveja, faccion: Animal, grupo: Pacifico, cr: 0}
+  - {nombre: Pantera, faccion: Hostil, grupo: Animal Predador, cr: 2}
+  - {nombre: Perro, faccion: Animal, grupo: Pacifico, cr: 1, variantes: 7}
+  - {nombre: Perro de la Guardia, faccion: NPC, grupo: Guardia, cr: 1, variantes: 3}
+  - {nombre: Perro entrenado, faccion: Hostil, grupo: Bandido, cr: 3}
+  - {nombre: Pez, faccion: Animal, grupo: Pacifico, cr: 1, variantes: 3}
+  - {nombre: Pingüino, faccion: Animal, grupo: Neutral, cr: 0}
+  - {nombre: Potrillo, faccion: Animal, grupo: Pacifico, cr: 1, variantes: 2}
+  - {nombre: Puma, faccion: Hostil, grupo: Animal Predador, cr: 3}
+  - {nombre: Rana, faccion: Animal, grupo: Pacifico, cr: 0}
+  - {nombre: Rata, faccion: Animal, grupo: Agresivo, cr: 0}
+  - {nombre: Rata, faccion: Animal, grupo: Neutral, cr: 0}
+  - {nombre: Rata, faccion: Animal, grupo: Agresivo, cr: 0}
+  - {nombre: Rata de Alcantarilla, faccion: Hostil, grupo: Animal Predador, incompleto: true}
+  - {nombre: Rata terrible, faccion: Hostil, grupo: Animal Predador, cr: 0}
+  - {nombre: Rata Terrible, faccion: Hostil, grupo: Animal Predador, cr: 1}
+  - {nombre: Roc, faccion: Hostil, grupo: Animal Predador, cr: 10}
+  - {nombre: Rothé, faccion: Animal, grupo: Agresivo, cr: 7}
+  - {nombre: Sanguijuela, faccion: Animal, grupo: Agresivo, cr: 0}
+  - {nombre: Serpiente, faccion: Animal, grupo: Agresivo, cr: 3}
+  - {nombre: Serpiente del Desierto, faccion: Hostil, grupo: Animal Predador, cr: 3}
+  - {nombre: Serpiente Gigante de Bosque, faccion: Hostil, grupo: Animal Predador, incompleto: true}
+  - {nombre: Serpiente Gigante del Desierto, faccion: Hostil, cr: 8}
+  - {nombre: Serpiente Grande de Bosque, faccion: Hostil, grupo: Animal Predador, incompleto: true}
+  - {nombre: Serpiente Grande del Desierto, faccion: Hostil, grupo: Animal Predador, incompleto: true}
+  - {nombre: Serpiente Marina, faccion: Hostil, grupo: Animal Predador, cr: 4}
+  - {nombre: Serpiente Marina Pequeña, faccion: Hostil, grupo: Animal Predador, incompleto: true}
+  - {nombre: Tejón, faccion: Animal, grupo: Neutral, cr: 0}
+  - {nombre: Tejón Agresivo, faccion: Animal, grupo: Agresivo, cr: 2}
+  - {nombre: Tigre, faccion: Hostil, grupo: Animal Predador, cr: 7}
+  - {nombre: Tigre Blanco de Circo, faccion: Animal, grupo: Pacifico, cr: 0}
+  - {nombre: Tigre de Vhäldem, faccion: Hostil, grupo: Animal Predador, cr: 5}
+  - {nombre: Tigre de Vhäldem grande, faccion: Hostil, grupo: Animal Predador, incompleto: true}
+  - {nombre: Tigre Dientes de Sable, faccion: Hostil, grupo: Animal Estepas, incompleto: true}
+  - {nombre: Tigre Terrible, faccion: Hostil, grupo: Animal Predador, cr: 11}
+  - {nombre: Toro, faccion: Animal, grupo: Pacifico, cr: 0}
+  - {nombre: Tortuga Marina, faccion: Animal, grupo: Agresivo, cr: 2}
+  - {nombre: Tortuga Marina Gigante, faccion: Animal, grupo: Agresivo, cr: 6}
+  - {nombre: Vaca, faccion: Animal, grupo: Pacifico, cr: 0, variantes: 2}
+  - {nombre: Vaca., faccion: Animal, grupo: Pacifico, cr: 0}
+  - {nombre: Venado, faccion: Animal, grupo: Neutral, cr: 1}
+  - {nombre: Venado Blanco, faccion: Animal, grupo: Neutral, cr: 0}
+  - {nombre: Venado Blanco Legendario, faccion: Animal, grupo: Neutral, cr: 5}
+  - {nombre: Yegua Preñada, faccion: Animal, grupo: Pacifico, cr: 1}
+  - {nombre: Zorrino, faccion: Animal, grupo: Pacifico, cr: 0}
+  - {nombre: Zorro, faccion: Animal, grupo: Agresivo, cr: 1}
+- nombre: Beasts*
+  blueprints:
+  - {nombre: Desgarrador gris, faccion: Hostil, grupo: Bestia, cr: 11}
+- nombre: Magical Beasts
+  blueprints:
+  - {nombre: Aracnófago, faccion: Hostil, grupo: Bestia, cr: 4}
+  - {nombre: Arpía, faccion: Hostil, grupo: Bestia, cr: 9}
+  - {nombre: Basilisco, faccion: Hostil, grupo: Bestia, cr: 8}
+  - {nombre: Cría de Terrarón, faccion: Hostil, grupo: Bestia, cr: 7}
+  - {nombre: Gárgola, faccion: Hostil, grupo: Bestia, cr: 12}
+  - {nombre: Gorgón, faccion: Hostil, grupo: Bestia, cr: 7}
+  - {nombre: Grifo, faccion: Hostil, grupo: Jotum, cr: 5}
+  - {nombre: Grifo Mayor, faccion: Hostil, grupo: Jotum, cr: 11}
+  - {nombre: Gusano de Arena, faccion: Hostil, grupo: Bestia, cr: 28}
+  - {nombre: Huargo, faccion: Hostil, grupo: Orco, cr: 8}
+  - {nombre: Huargo Domesticado, faccion: Hostil, grupo: Orco, cr: 6}
+  - {nombre: 'Keuorekore, la Reina Plateada', faccion: Hostil, grupo: Bestia, incompleto: true}
+  - {nombre: Krénshar, faccion: Hostil, grupo: Bestia, cr: 5}
+  - {nombre: Krénshar Alfa, faccion: Hostil, grupo: Bestia, cr: 6}
+  - {nombre: Lobo de Invierno, faccion: Hostil, grupo: Bestia, cr: 5}
+  - {nombre: Mekillot, faccion: Hostil, grupo: Bestia, cr: 14}
+  - {nombre: Terrarón Adulto Hembra, faccion: Hostil, grupo: Bestia, cr: 14}
+  - {nombre: Terrarón Adulto Macho, faccion: Hostil, grupo: Bestia, cr: 12}
+  - {nombre: Terrarón Joven, faccion: Hostil, grupo: Bestia, cr: 10}
+  - {nombre: Unicornio, faccion: Defensor, cr: 13}
+- nombre: Shapechangers
+  blueprints:
+  - {nombre: Ali al samud, faccion: Hostil, grupo: Bestia, cr: 10}
+  - {nombre: Asesino hombre lobo, faccion: Hostil, grupo: Bestia, cr: 10}
+  - {nombre: Brujo hombre lobo, faccion: Hostil, grupo: Bestia, cr: 12}
+  - {nombre: Garnk pelaje negro, faccion: Hostil, grupo: Bestia, cr: 10}
+  - {nombre: Guerrero hombre lobo, faccion: Hostil, grupo: Bestia, cr: 13}
+  - {nombre: Hombre lobo Gigante, faccion: Hostil, grupo: Bestia, cr: 15}
+  - {nombre: Hombre Rata, faccion: Hostil, grupo: Animal Predador, cr: 1}
+  - {nombre: Hombre Rata Enorme, faccion: Hostil, grupo: Animal Predador, incompleto: true}
+  - {nombre: Hombre-lobo, faccion: Hostil, grupo: Bestia, cr: 2}
+  - {nombre: Hombre-lobo, faccion: Hostil, grupo: Bestia, cr: 7}
+  - {nombre: Jawa, faccion: Hostil, grupo: Bestia, cr: 10}
+  - {nombre: Rasmu, faccion: Hostil, grupo: Bestia, cr: 9}
+  - {nombre: Rasmu el grande, faccion: Hostil, grupo: Bestia, cr: 17}
+- nombre: Dragons
+  blueprints:
+  - {nombre: Drylawyth, faccion: Neutral > Hostil, cr: 38}
+---
+
+Transcrito a mano de capturas del Creator. Los nombres se copian tal cual aparecen en la paleta, incluidos los puntos finales ("Caballo.", "Buey.") que distinguen blueprints distintos con el mismo nombre.
+Las entradas con incompleto: true salían cortadas por la derecha en la captura (falta el grupo y/o el CR); se pueden completar a mano.
+Faltan por transcribir: Constructs, Elementals, Giant, Humanoid, Insects y siguientes.

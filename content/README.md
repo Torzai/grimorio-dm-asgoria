@@ -357,3 +357,67 @@ Para añadir, por ejemplo, Herrería: copia `_templates/oficio.md` a `oficio/her
 `title` y escribe sus grupos y recetas. Al lanzar `npm run validate` sale cualquier error, y en la
 app aparece una pestaña nueva, "Herrería". Los oficios no se enlazan entre sí: un componente solo
 se fabrica si su receta está en el mismo oficio.
+
+## Creador (`creador/`)
+
+Cada ficha de `creador/` es una paleta del **Creator** del cliente DM de NWN (Criaturas,
+Objetos…) y sirve para saber **cómo llegar** a un blueprint en su árbol. Un fichero por paleta:
+`creador/criaturas.md`, `creador/objetos.md`… Las carpetas y los blueprints van en el
+frontmatter; el cuerpo son notas libres que salen al pie de la sección.
+
+```yaml
+---
+type: creador
+title: Criaturas
+raiz: [Creatures, Custom, Asgoria, Monsters]
+fuente: Capturas del Creator, 2026-10-23
+categorias:
+- nombre: Animals
+  blueprints:
+  - {nombre: Lobo Terrible, faccion: Hostil, grupo: Animal Predador, cr: 5}
+  - {nombre: Caballo., faccion: Animal, grupo: Pacifico, cr: 1, variantes: 5}
+  - {nombre: Murciélago Vampiro, faccion: Hostil, grupo: Animal Predador, incompleto: true}
+- nombre: Beasts
+  subcategorias:
+  - nombre: Dire
+    blueprints:
+    - {nombre: Oso Terrible, faccion: Hostil, cr: 8}
+---
+
+Transcrito de capturas del Creator. Faltan por transcribir: …
+```
+
+| Campo | Qué es |
+|---|---|
+| `raiz` | La pestaña del Creator y las carpetas fijas que se abren antes de las categorías. La primera es la pestaña (no lleva "+"). |
+| `fuente` | De dónde salen los datos. |
+| `categorias` | Las carpetas bajo la raíz. Cada una lleva `nombre`, sus `blueprints` y, si tiene carpetas dentro, `subcategorias` con la misma forma. |
+
+**Blueprints.** Cada uno lleva `nombre` y `faccion`; lo demás es opcional:
+
+| Campo | Qué es |
+|---|---|
+| `nombre` | Tal cual sale en el juego, con el punto final si lo tiene ("Caballo."): distingue blueprints distintos con el mismo nombre. Para buscar y ordenar se ignora el punto. |
+| `faccion` | La facción. "Neutral Autentico" se muestra como "Neutral auténtico". |
+| `grupo` | El grupo de la paleta (Animal Predador, Pacifico…). |
+| `cr` | El CR (un número). |
+| `variantes` | Cuántos blueprints idénticos hay con ese nombre (2 o más). |
+| `incompleto` | `true` si la línea salía cortada en la captura (falta el grupo y/o el CR). |
+| `nota` | Una línea de texto. |
+
+`validate` da **error** si falta `nombre` o `faccion`, si `cr` no es un número o si `variantes` es
+menor que 2 (y dice la categoría y el blueprint), y un **warning** con el número de blueprints
+`incompleto`, que no bloquea.
+
+**En la app.** "Creador" en el sidebar abre la primera paleta; cada paleta es una pestaña de
+`/creador/<slug>`. A la izquierda, el árbol (la raíz como migas, luego las carpetas con su número
+de blueprints; se maneja con flechas y Enter). A la derecha, "Cómo llegar" del blueprint elegido
+(`+ Custom → + Asgoria → + Monsters → + Animals → Lobo Terrible (CR 5)`, con botón Copiar) y la
+tabla de la carpeta, ordenable por nombre y CR, con filtros de facción, grupo y rango de CR. Todo
+queda en la URL: `?cat=animals&b=lobo-terrible&faccion=Hostil&crmin=5&crmax=8`.
+
+La búsqueda (`Ctrl+K`) encuentra cada blueprint por su nombre (sin tildes, por partes: "lobo terr")
+o por el nombre de su carpeta ("animals"), en el grupo "Creador", y lo abre con su ruta a la vista.
+
+Para añadir una paleta, copia `_templates/creador.md` a `creador/<paleta>.md`. Una paleta grande
+(miles de blueprints) no pesa al arrancar la app: su árbol se carga al abrirla.

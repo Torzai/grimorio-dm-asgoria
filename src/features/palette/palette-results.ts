@@ -1,7 +1,8 @@
 import { createSearchParams, type To } from 'react-router';
 import { HISTORIAL_PROFILES, isHistorialType } from '@/content/historial';
 import { oficioAnchorSearch, parseOficioAnchor } from '@/content/oficio';
-import type { SearchResult } from '@/content/search-index';
+import { blueprintAnchor } from '@/content/creador';
+import type { BlueprintHit, SearchResult } from '@/content/search-index';
 import { ENTRY_TYPES, type EntryType } from '@/content/types';
 
 /** What a result is for the palette: its entry type, or 'historial' for a history entry. */
@@ -15,10 +16,9 @@ export const KIND_ORDER: readonly ResultKind[] = [
   'lore',
   'cronica',
   'zona',
-  'varita',
   'oficio',
+  'creador',
   'comando',
-  'herramienta',
   'sesion',
 ];
 
@@ -30,10 +30,9 @@ export const KIND_LABELS: Readonly<Record<ResultKind, string>> = {
   lore: 'Lore',
   cronica: 'Situación por regiones',
   zona: 'Zonas',
-  varita: 'Varitas',
   oficio: 'Oficios',
+  creador: 'Creador',
   comando: 'Comandos',
-  herramienta: 'Herramientas',
   sesion: 'Sesiones',
 };
 
@@ -45,10 +44,9 @@ export const KIND_TAGS: Readonly<Record<ResultKind, string>> = {
   lore: 'lore',
   cronica: 'situación',
   zona: 'zona',
-  varita: 'varita',
   oficio: 'oficio',
+  creador: 'creador',
   comando: 'comando',
-  herramienta: 'herramienta',
   sesion: 'sesión',
 };
 
@@ -60,13 +58,22 @@ export function kindOf(result: SearchResult): ResultKind {
   return result.historial ? 'historial' : result.type;
 }
 
-/** The label at the right of a result: its kind, or which part of an oficio it is. */
+/**
+ * The label at the right of a result: its kind, which part of an oficio it is, or a blueprint's
+ * CR and faction.
+ */
 export function resultTag(result: SearchResult): string {
+  if (result.blueprint) return blueprintFacts(result.blueprint);
   const part =
     result.type === 'oficio' && result.section
       ? parseOficioAnchor(result.section.anchor)
       : undefined;
   return part ? part.kind : KIND_TAGS[kindOf(result)];
+}
+
+/** 'CR 5 · Hostil'; 'CR —' when the capture cut it off. */
+export function blueprintFacts({ cr, faccion }: BlueprintHit): string {
+  return `CR ${cr ?? '—'} · ${faccion}`;
 }
 
 /** One row of a result list: a result, or the "Ver N más" that leads to /buscar. */
@@ -124,16 +131,24 @@ export function groupResults(
 export function resultKey(result: SearchResult): string {
   if (result.historial) return `${result.slug}#${result.historial.entryId}`;
   if (result.section) return `${result.slug}#${result.section.anchor}`;
+  if (result.blueprint) {
+    return `${result.slug}#${blueprintAnchor(result.blueprint.cat, result.blueprint.b)}`;
+  }
   return `${result.type}/${result.slug}`;
 }
 
 /**
  * A history entry opens its parent on that entry, in the tab of the history, with the query as
  * the history's search so the words come highlighted. A block of a crónica's situation opens
- * the crónica on that block, and a recipe, component or skill its oficio in its tab, selected.
+ * the crónica on that block, a recipe, component or skill its oficio in its tab, selected, and a
+ * blueprint its palette with it selected and its route shown.
  */
 export function resultTarget(result: SearchResult, query: string): To {
   const pathname = `/${result.type}/${result.slug}`;
+  if (result.blueprint) {
+    const { cat, b } = result.blueprint;
+    return { pathname, search: `?${createSearchParams({ cat, b })}` };
+  }
   if (result.section) {
     const search = result.type === 'oficio' ? oficioAnchorSearch(result.section.anchor) : undefined;
     return search ? { pathname, search } : { pathname, hash: result.section.anchor };

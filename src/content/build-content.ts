@@ -1,3 +1,4 @@
+import { creadorIssues } from './creador.ts';
 import { historialIssues } from './historial.ts';
 import { analyzeLinks, type LinkGraph } from './links.ts';
 import { loadEntries } from './loader.ts';
@@ -8,7 +9,7 @@ import type { ContentIssue, Entry, EntryMeta } from './types.ts';
 /** What the app holds: every entry without its body, which is loaded when the entry opens. */
 export interface Content {
   entries: EntryMeta[];
-  /** Loader issues, the warnings of each PJ, history and oficio, then link issues. */
+  /** Loader issues, the warnings of each PJ, history, oficio and palette, then link issues. */
   issues: ContentIssue[];
   links: LinkGraph;
 }
@@ -29,6 +30,7 @@ export function buildContent(files: Record<string, string>): FullContent {
       ...entries.flatMap(pjIssues),
       ...entries.flatMap(historialIssues),
       ...entries.flatMap(oficioIssues),
+      ...entries.flatMap(creadorIssues),
       ...linkIssues,
     ],
     links,

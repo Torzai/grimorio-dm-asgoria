@@ -152,7 +152,7 @@ export function PaletteTrigger({ large = false }: { large?: boolean }) {
         <path d="M20 20l-4-4" />
       </svg>
       <span className={query ? styles.triggerQuery : styles.triggerPlaceholder}>
-        {query || 'Busca un NPC, comando, varita, zona…'}
+        {query || 'Busca un NPC, criatura, comando, zona…'}
       </span>
       <kbd className={styles.shortcut} aria-hidden="true">
         Ctrl K
@@ -408,7 +408,7 @@ function PaletteDialog({ query, onQueryChange, onClose }: PaletteDialogProps) {
             aria-autocomplete="list"
             aria-activedescendant={selectedId}
             className={styles.input}
-            placeholder="Busca un NPC, comando, varita, zona…"
+            placeholder="Busca un NPC, criatura, comando, zona…"
             autoComplete="off"
             spellCheck={false}
             value={query}

@@ -1,3 +1,4 @@
+import { creadorIssueLocation } from './creador.ts';
 import { splitFrontmatter } from './frontmatter.ts';
 import { slugify } from './normalize.ts';
 import { oficioIssueLocation } from './oficio.ts';
@@ -82,8 +83,14 @@ function parseEntry(
   if (!parsed.success) {
     for (const issue of parsed.error.issues) {
       const [field] = issue.path;
-      // Inside an oficio's recipes, which group, recipe and component it is.
-      const where = fields.type === 'oficio' ? oficioIssueLocation(fields, issue.path) : undefined;
+      // Inside an oficio's recipes, which group, recipe and component it is; inside a Creator
+      // palette, which folders and blueprint.
+      const where =
+        fields.type === 'oficio'
+          ? oficioIssueLocation(fields, issue.path)
+          : fields.type === 'creador'
+            ? creadorIssueLocation(fields, issue.path)
+            : undefined;
       error(
         where ? `${where}: ${issue.message}` : issue.message,
         field === undefined ? undefined : String(field),

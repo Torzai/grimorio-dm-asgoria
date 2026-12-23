@@ -1,0 +1,485 @@
+/* A Creator palette over the whole width: tabs, header (EntryPage's styles), tree and table. */
+
+.page {
+  gap: var(--space-24);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  min-width: 0;
+}
+
+.stats {
+  font-size: var(--font-size-sm);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--color-text-subtle);
+}
+
+.muted {
+  font-style: italic;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-subtle);
+}
+
+.hint {
+  color: var(--color-text-muted);
+}
+
+/* The tree sticky on the left, scrolling on its own; route, filters and table on the right. */
+
+.browser {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-32);
+}
+
+.treeBox {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-16));
+  max-height: calc(100vh - var(--header-height) - var(--space-32));
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-8) var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-14);
+  min-width: 0;
+}
+
+/* The route stays on screen while the table scrolls under it. */
+.panelSticky {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 1;
+  padding-top: var(--space-8);
+  background: var(--color-bg);
+}
+
+@media (max-width: 1099px) {
+  .browser {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-20);
+  }
+
+  .treeBox {
+    position: static;
+    max-height: 50vh;
+  }
+
+  .panelSticky {
+    position: static;
+    padding-top: 0;
+  }
+}
+
+/* Tree (ARIA tree): the root as a breadcrumb, folders that open, blueprints as leaves */
+
+.tree,
+.treeGroup {
+  list-style: none;
+}
+
+.treeGroup {
+  padding-left: var(--space-16);
+}
+
+/* The row shows the focus, not the item, which holds the rows under it too. */
+.treeItem:focus-visible {
+  outline: none;
+}
+
+.treeItem:focus-visible > .treeRow {
+  outline: var(--focus-ring-width) solid var(--color-gold);
+  outline-offset: calc(-1 * var(--focus-ring-width));
+}
+
+.treeRow {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-6);
+  padding: var(--space-4) var(--space-8);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.treeRow:hover {
+  border-color: var(--color-border);
+  background: var(--color-surface-2);
+}
+
+.treeItem[aria-selected='true'] > .treeRow {
+  border-color: var(--color-gold);
+  background: var(--color-surface-3);
+  color: var(--color-gold-bright);
+}
+
+.treeRoot {
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xs);
+  letter-spacing: var(--tracking-button);
+}
+
+.treeLeaf {
+  color: var(--color-text-muted);
+}
+
+.caret {
+  flex: none;
+  width: var(--space-14);
+  font-size: var(--font-size-2xs);
+  text-align: center;
+  color: var(--color-gold);
+}
+
+.caretEmpty {
+  visibility: hidden;
+}
+
+.treeLabel {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.crumbs {
+  display: inline;
+}
+
+.crumb {
+  color: var(--color-text-subtle);
+}
+
+.crumbLast {
+  color: var(--color-gold-title);
+}
+
+.treeCount,
+.treeCr {
+  flex: none;
+  font-size: var(--font-size-2xs);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--color-text-subtle);
+}
+
+/* Cómo llegar */
+
+.howTo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-16) var(--space-20);
+  border: var(--border-width) solid var(--color-border-accent);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  scroll-margin-top: calc(var(--header-height) + var(--space-16));
+}
+
+.howToHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-8) var(--space-16);
+}
+
+.howToTitle {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.howToKicker {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-2xs);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.howToName {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-tight);
+  color: var(--color-gold-bright);
+  overflow-wrap: anywhere;
+}
+
+.route {
+  padding: var(--space-10) var(--space-12);
+  border-radius: var(--radius-sm);
+  background: var(--color-input);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.howToFacts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6) var(--space-12);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--color-text-muted);
+}
+
+.note {
+  font-style: italic;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* The mockup's secondary button, small. */
+.copy {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  min-height: var(--icon-button-size-sm);
+  padding: 0 var(--space-14);
+  border: var(--border-width) solid var(--color-gold);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-2xs);
+  letter-spacing: var(--tracking-button);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-gold-bright);
+}
+
+.copy:hover {
+  background: var(--color-gold-tint);
+  color: var(--color-gold-hover);
+}
+
+/* "Cortado en la captura": discreet, next to the name. */
+.incomplete {
+  margin-left: var(--space-8);
+  padding: 0 var(--space-6);
+  border: var(--border-width) dashed var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-3xs);
+  font-style: italic;
+  white-space: nowrap;
+  color: var(--color-text-subtle);
+}
+
+/* Filters */
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+}
+
+.chipLabel {
+  margin-right: var(--space-4);
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-3xs);
+  letter-spacing: var(--tracking-field);
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+
+.crRange {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+  color: var(--color-text-subtle);
+}
+
+.crInput {
+  width: calc(var(--space-48) + var(--space-24));
+  min-height: var(--icon-button-size-sm);
+  padding: 0 var(--space-8);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-input);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--color-text);
+}
+
+.crInput:not(:placeholder-shown) {
+  border-color: var(--color-gold);
+}
+
+.crInput::placeholder {
+  color: var(--color-text-placeholder);
+}
+
+.clear {
+  align-self: flex-start;
+  padding: var(--space-2) 0;
+  border: 0;
+  background: transparent;
+  font-size: var(--font-size-xs);
+  color: var(--color-gold-bright);
+  text-decoration: underline;
+  text-underline-offset: var(--space-4);
+}
+
+.clear:hover {
+  color: var(--color-gold-hover);
+}
+
+/* Table: its own horizontal scroll, never the page's */
+
+.tableHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.folderTitle {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-2xs);
+  letter-spacing: var(--tracking-button);
+  text-transform: uppercase;
+  color: var(--color-gold-title);
+}
+
+.folderCount {
+  font-size: var(--font-size-xs);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--color-text-subtle);
+}
+
+.tableScroll {
+  /* Holds the visually hidden texts of its cells, which would otherwise widen the page. */
+  position: relative;
+  max-width: 100%;
+  overflow-x: auto;
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.table th,
+.table td {
+  padding: var(--space-6) var(--space-12);
+  border-bottom: var(--border-width) solid var(--color-border);
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table th {
+  background: var(--color-surface-2);
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-3xs);
+  letter-spacing: var(--tracking-field);
+  white-space: nowrap;
+  color: var(--color-text-subtle);
+}
+
+.table td {
+  color: var(--color-text-muted);
+}
+
+.table .numeric {
+  text-align: right;
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+.table tbody tr:hover td {
+  background: var(--color-surface-2);
+}
+
+.table tr[data-selected] td {
+  background: var(--color-surface-3);
+}
+
+.table tr[data-selected] td:first-child {
+  box-shadow: inset var(--border-width-accent) 0 0 var(--color-gold);
+}
+
+.sortButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+.sortButton:hover,
+th[aria-sort] .sortButton {
+  color: var(--color-gold-bright);
+}
+
+.sortMark {
+  font-size: var(--font-size-4xs);
+}
+
+.rowLink {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.rowLink:hover,
+.rowLink[aria-current] {
+  color: var(--color-gold-bright);
+  text-decoration: underline;
+  text-underline-offset: var(--space-4);
+}
+
+.rowFolder {
+  display: block;
+  font-size: var(--font-size-2xs);
+  color: var(--color-text-subtle);
+}
+
+/* Notes: the body of the file */
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  padding-top: var(--space-16);
+  border-top: var(--border-width) solid var(--color-border-strong);
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-2xs);
+  letter-spacing: var(--tracking-field);
+  text-transform: uppercase;
+  color: var(--color-gold-title);
+}

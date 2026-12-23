@@ -17,6 +17,22 @@ export interface SectionHit {
   parentTitle: string;
 }
 
+/** A result that is one blueprint of a Creator palette (a creador entry). */
+export interface BlueprintHit {
+  /** Its folder (?cat=) and its id in it (?b=). */
+  cat: string;
+  b: string;
+  /** The names of the folders under the palette's root down to its own: ['Animals']. */
+  ruta: string[];
+  faccion: string;
+  grupo?: string;
+  cr?: number;
+  variantes?: number;
+  incompleto?: true;
+  /** Title of the palette: 'Criaturas'. */
+  parentTitle: string;
+}
+
 export interface SearchResult {
   slug: string;
   type: EntryType;
@@ -27,6 +43,8 @@ export interface SearchResult {
   historial?: HistorialHit;
   /** Set when the result is a block of the parent's text; slug and type are the parent's. */
   section?: SectionHit;
+  /** Set when the result is a blueprint; slug and type are its palette's. */
+  blueprint?: BlueprintHit;
   score: number;
 }
 
@@ -61,16 +79,21 @@ interface IndexedDocument {
   body: string;
 }
 
-/** A part of an entry that is indexed as a result of its own ('<slug>#<anchor>'). */
-export interface SubDocument {
-  kind: 'historial' | 'section';
-  /** 'h-2023-09-12-li-zakien', 's-magia' */
+interface SubDocumentBase {
+  /** 'h-2023-09-12-li-zakien', 's-magia', 'animals/lobo' */
   anchor: string;
   title: string;
   /** Words weighted as a resumen: a quest's participants. */
   resumen?: string;
+  /** Words weighted as tags: the folders of a blueprint. */
+  tags?: string;
   body: string;
 }
+
+/** A part of an entry that is indexed as a result of its own ('<slug>#<anchor>'). */
+export type SubDocument =
+  | (SubDocumentBase & { kind: 'historial' | 'section' })
+  | (SubDocumentBase & { kind: 'blueprint'; blueprint: BlueprintHit });
 
 /** An entry split at build time: what stays in its own document, and its parts. */
 export interface SearchSource {
@@ -146,7 +169,7 @@ export function buildIndex(
         id,
         title: part.title,
         aliases: '',
-        tags: '',
+        tags: part.tags ?? '',
         resumen: part.resumen ?? '',
         body: part.body,
       });
@@ -154,13 +177,26 @@ export function buildIndex(
         slug,
         type,
         title: part.title,
-        ...(part.kind === 'historial'
-          ? { historial: { entryId: part.anchor, parentTitle: title } }
-          : { section: { anchor: part.anchor, parentTitle: title } }),
+        ...subDocumentHit(part, title),
       });
     }
   }
   return { engine, stored };
+}
+
+/** What a part's stored result says it is: a history entry, a block or a blueprint. */
+function subDocumentHit(
+  part: SubDocument,
+  parentTitle: string,
+): Pick<SearchResult, 'historial' | 'section' | 'blueprint'> {
+  switch (part.kind) {
+    case 'historial':
+      return { historial: { entryId: part.anchor, parentTitle } };
+    case 'section':
+      return { section: { anchor: part.anchor, parentTitle } };
+    case 'blueprint':
+      return { blueprint: part.blueprint };
+  }
 }
 
 export function serializeIndex(index: SearchIndex): SerializedIndex {

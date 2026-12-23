@@ -1,6 +1,7 @@
 import { createBrowserRouter, type RouteObject } from 'react-router';
 import { EntryListEmpty } from '@/features/entry-list/EntryListEmpty';
 import { EntryListLayout } from '@/features/entry-list/EntryListLayout';
+import { CreadorIndex, CreadorPage } from '@/features/entry-view/creador/CreadorPage';
 import { EntryPage } from '@/features/entry-view/EntryPage';
 import { OficioIndex, OficioPage } from '@/features/entry-view/oficio/OficioPage';
 import { HomePage } from '@/features/home/HomePage';
@@ -21,6 +22,14 @@ export const routes: RouteObject[] = [
         children: [
           { index: true, element: <OficioIndex /> },
           { path: ':slug', element: <OficioPage /> },
+        ],
+      },
+      // The same for the palettes of the Creator: /creador opens the first.
+      {
+        path: 'creador',
+        children: [
+          { index: true, element: <CreadorIndex /> },
+          { path: ':slug', element: <CreadorPage /> },
         ],
       },
       // The list stays mounted while the child changes. Unknown types render NotFoundPage from

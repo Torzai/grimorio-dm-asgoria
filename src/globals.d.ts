@@ -23,6 +23,17 @@ declare module 'virtual:grimorio/content' {
   export const oficios: Record<string, import('./content/oficio').OficioMeta>;
 }
 
+/**
+ * Built by src/content/vite-plugin-content.ts: a loader per Creator palette, by slug, of its tree
+ * of blueprints, which is its own chunk (creador-data.ts).
+ */
+declare module 'virtual:grimorio/creador' {
+  export const trees: Record<
+    string,
+    () => Promise<{ default: import('./content/creador').CreadorTree | undefined }>
+  >;
+}
+
 /** Built by src/content/vite-plugin-content.ts; its own chunk, loaded by search-data.ts. */
 declare module 'virtual:grimorio/search-index' {
   const index: import('./content/search-index').SerializedIndex;

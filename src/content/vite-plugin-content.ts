@@ -1,6 +1,7 @@
 import { resolve, sep } from 'node:path';
 import type { Plugin, ViteDevServer } from 'vite';
 import { buildContent } from './build-content.ts';
+import { creadorSearchParts, deriveCreador, isCreador } from './creador.ts';
 import {
   cronicaMeta,
   hasThreadView,
@@ -25,22 +26,34 @@ import type { Entry, EntryMeta } from './types.ts';
 
 /*
  * Node-only. Does at build time (and once per change in dev) the heavy work over the content
- * and hands the browser two virtual modules:
- *   virtual:grimorio/content       every entry without its body, the issues, the link graph,
- *                                  each history (PJ, crónica) without the text of its entries
- *                                  and what is derived from each crónica and each oficio (eager)
+ * and hands the browser these virtual modules:
+ *   virtual:grimorio/content       every entry without its body (nor its lazy fields, types.ts),
+ *                                  the issues, the link graph, each history (PJ, crónica)
+ *                                  without the text of its entries and what is derived from each
+ *                                  crónica and each oficio (eager)
  *   virtual:grimorio/search-index  the MiniSearch index, serialized (its own chunk, loaded
  *                                  when the browser is idle or the search is first used)
+ *   virtual:grimorio/creador       a loader per Creator palette (eager, tiny) of
+ *   virtual:grimorio/creador/<slug>  the palette's tree of blueprints (its own chunk, loaded
+ *                                  when the palette opens)
  * The bodies are not here: load-from-glob.ts imports each .md on its own when it is opened.
  */
 
 const CONTENT_ID = 'virtual:grimorio/content';
 const INDEX_ID = 'virtual:grimorio/search-index';
+const CREADOR_ID = 'virtual:grimorio/creador';
+const CREADOR_TREE_ID = `${CREADOR_ID}/`;
 
 interface Computed {
   contentModule: string;
   indexModule: string;
+  creadorModule: string;
+  /** The module of each palette's tree, by slug. */
+  creadorTrees: ReadonlyMap<string, string>;
 }
+
+const isVirtualId = (id: string) =>
+  id === CONTENT_ID || id === INDEX_ID || id === CREADOR_ID || id.startsWith(CREADOR_TREE_ID);
 
 const hasHistorial = (entry: Entry): entry is Entry<HistorialType> => isHistorialType(entry.type);
 
@@ -159,11 +172,23 @@ async function compute(rootDir: string): Promise<Computed> {
     });
   }
 
+  // Each blueprint of a Creator palette is a search result of its own. Its tree is a chunk of its
+  // own, loaded when the palette opens: it grows with the blueprints, not with the entries.
+  const creadorTrees = new Map<string, string>();
+  for (const entry of entries.filter(isCreador)) {
+    const tree = deriveCreador(entry.data);
+    creadorTrees.set(entry.slug, `export default ${jsonModuleValue(tree)};`);
+    sources.set(entry.slug, {
+      body: entry.body,
+      parts: creadorSearchParts(entry.data.title, tree),
+    });
+  }
+
   const metas: EntryMeta[] = entries.map(({ slug, type, path, data }) => ({
     slug,
     type,
     path,
-    data,
+    data: withoutLazyFields(data),
   }));
   const contentModule = [
     `export const entries = ${jsonModuleValue(metas)};`,
@@ -180,7 +205,24 @@ async function compute(rootDir: string): Promise<Computed> {
     `export const oficios = ${jsonModuleValue(oficios)};`,
   ].join('\n');
   const index = serializeIndex(buildIndex(entries, sources));
-  return { contentModule, indexModule: `export default ${jsonModuleValue(index)};` };
+  // One literal import per palette, so the bundler makes a chunk of each.
+  const creadorModule = `export const trees = {\n${[...creadorTrees.keys()]
+    .map((slug) => `  ${JSON.stringify(slug)}: () => import(${JSON.stringify(CREADOR_TREE_ID + slug)}),`)
+    .join('\n')}\n};`;
+  return {
+    contentModule,
+    indexModule: `export default ${jsonModuleValue(index)};`,
+    creadorModule,
+    creadorTrees,
+  };
+}
+
+/** The frontmatter without what the metadata leaves for a chunk of its own (types.ts). */
+function withoutLazyFields(data: Entry['data']): EntryMeta['data'] {
+  if (data.type !== 'creador') return data;
+  const meta: EntryMeta<'creador'>['data'] & { categorias?: unknown } = { ...data };
+  delete meta.categorias;
+  return meta;
 }
 
 /** JSON.parse of a string literal is parsed faster than the same object as a JS literal. */
@@ -192,6 +234,8 @@ export function grimorioContent(): Plugin {
   let rootDir = process.cwd();
   let computed: Promise<Computed> | undefined;
   const get = () => (computed ??= compute(rootDir));
+  // Every virtual module served, to invalidate them all when the content changes.
+  const loaded = new Set<string>();
 
   function watchContent(server: ViteDevServer) {
     const contentDir = resolve(rootDir, 'content') + sep;
@@ -199,7 +243,7 @@ export function grimorioContent(): Plugin {
       if (!resolve(file).startsWith(contentDir) || !file.toLowerCase().endsWith('.md')) return;
       computed = undefined;
       const graph = server.environments.client.moduleGraph;
-      for (const id of [CONTENT_ID, INDEX_ID]) {
+      for (const id of loaded) {
         const module = graph.getModuleById(`\0${id}`);
         if (module) graph.invalidateModule(module);
       }
@@ -217,13 +261,21 @@ export function grimorioContent(): Plugin {
     },
     configureServer: watchContent,
     resolveId(id) {
-      if (id === CONTENT_ID || id === INDEX_ID) return `\0${id}`;
-      return undefined;
+      return isVirtualId(id) ? `\0${id}` : undefined;
     },
     async load(id) {
-      if (id === `\0${CONTENT_ID}`) return (await get()).contentModule;
-      if (id === `\0${INDEX_ID}`) return (await get()).indexModule;
-      return undefined;
+      const virtualId = id.startsWith('\0') ? id.slice(1) : undefined;
+      if (!virtualId || !isVirtualId(virtualId)) return undefined;
+      loaded.add(virtualId);
+      const modules = await get();
+      if (virtualId === CONTENT_ID) return modules.contentModule;
+      if (virtualId === INDEX_ID) return modules.indexModule;
+      if (virtualId === CREADOR_ID) return modules.creadorModule;
+      // A palette that no longer exists (dev, after deleting its file) loads as empty.
+      return (
+        modules.creadorTrees.get(virtualId.slice(CREADOR_TREE_ID.length)) ??
+        'export default undefined;'
+      );
     },
   };
 }

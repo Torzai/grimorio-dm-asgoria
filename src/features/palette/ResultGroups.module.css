@@ -61,6 +61,15 @@ a.row:hover {
   overflow-wrap: anywhere;
 }
 
+/* The folders before a blueprint's name. */
+.crumb {
+  color: var(--color-text-muted);
+}
+
+.row[aria-selected='true'] .crumb {
+  color: var(--color-gold);
+}
+
 .dot {
   flex-shrink: 0;
   align-self: center;

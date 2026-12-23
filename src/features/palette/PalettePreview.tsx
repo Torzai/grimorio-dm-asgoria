@@ -1,5 +1,6 @@
 import { useMemo, type ReactNode } from 'react';
 import { getZoneTitles } from '@/content/content-queries';
+import { howToGet, paletteTab } from '@/content/creador';
 import { hasThreadView, isThreadType, THREAD_PROFILES, type ThreadType } from '@/content/cronica';
 import { cronicaMetaOf } from '@/content/cronica-data';
 import { historialItemsOf, historialSummaryOf } from '@/content/historial-data';
@@ -14,7 +15,7 @@ import {
   type Recipe,
 } from '@/content/oficio';
 import { oficioMetaOf } from '@/content/oficio-data';
-import type { HistorialHit, SearchResult } from '@/content/search-index';
+import type { BlueprintHit, HistorialHit, SearchResult } from '@/content/search-index';
 import { PJ_ESTADO_LABELS, TYPE_LABELS } from '@/content/type-labels';
 import type { EntryMeta } from '@/content/types';
 import { useContent } from '@/content/use-content';
@@ -61,6 +62,10 @@ export function PalettePreview({ option, terms }: PalettePreviewProps) {
           hit={result.historial}
           terms={terms}
         />
+      );
+    } else if (result.blueprint && entry?.data.type === 'creador') {
+      body = (
+        <BlueprintPreview raiz={entry.data.raiz} hit={result.blueprint} title={result.title} />
       );
     } else if (entry?.data.type === 'pj') {
       body = <PjPreview slug={entry.slug} data={entry.data} />;
@@ -266,6 +271,35 @@ function SkillPreview({
   );
 }
 
+/** A blueprint of a Creator palette: its data and the route to it in the client. */
+function BlueprintPreview({
+  raiz,
+  hit,
+  title,
+}: {
+  raiz: readonly string[];
+  hit: BlueprintHit;
+  title: string;
+}) {
+  const { parentTitle, ruta, cr, faccion, grupo, variantes, incompleto } = hit;
+  return (
+    <>
+      <span className={styles.eyebrow}>{`${TYPE_LABELS.creador.singular} · ${parentTitle}`}</span>
+      <h2 className={styles.title}>{title}</h2>
+      <dl className={styles.facts}>
+        <Fact label="CR">{cr ?? '—'}</Fact>
+        <Fact label="Facción">{faccion}</Fact>
+        <Fact label="Grupo">{grupo ?? '—'}</Fact>
+        {variantes !== undefined && <Fact label="Variantes">{`×${variantes}`}</Fact>}
+      </dl>
+      <Field label={`Cómo llegar · ${paletteTab(raiz)}`}>
+        <code className={styles.code}>{howToGet(raiz, ruta, { nombre: title, cr })}</code>
+      </Field>
+      {incompleto && <p className={styles.hint}>Cortado en la captura: falta el grupo o el CR.</p>}
+    </>
+  );
+}
+
 /** A PJ's quest, or the annex of a thread (crónica, lore) under the entry's name. */
 function HistorialPreview({
   slug,
@@ -348,22 +382,8 @@ function EntryPreview({
     <>
       <span className={styles.eyebrow}>{eyebrow}</span>
       <h2 className={styles.title}>{result.title}</h2>
-      {data?.type === 'varita' && (
-        <dl className={styles.facts}>
-          <Fact label="Cargas">{data.cargas ?? '—'}</Fact>
-          <Fact label="NL">{data.nivel_lanzador ?? '—'}</Fact>
-          <Fact label="Recarga">
-            {data.recarga === undefined ? '—' : data.recarga ? 'Sí' : 'No'}
-          </Fact>
-        </dl>
-      )}
       {thread && <CronicaFacts type={thread} slug={result.slug} anchor={result.section?.anchor} />}
       {resumen && <p className={styles.text}>{resumen}</p>}
-      {data?.type === 'varita' && data.uso && (
-        <Field label="Uso">
-          <code className={styles.code}>{data.uso}</code>
-        </Field>
-      )}
       {data?.type === 'comando' && (
         <Field label="Sintaxis">
           <code className={styles.code}>{data.sintaxis}</code>

@@ -53,6 +53,14 @@ export function ResultGroups({ groups, query, terms, listbox }: ResultGroupsProp
         <span className={styles.title}>
           {option.kind === 'pj' && <EstadoDot estado={estados.get(option.result.slug)} />}
           <span className={styles.titleText}>
+            {/* A blueprint reads as its route in the palette: 'Animals › Lobo Terrible'. */}
+            {option.result.blueprint?.ruta.map((folder, depth) => (
+              <span key={depth} className={styles.crumb}>
+                <Highlighted text={folder} terms={terms} />
+                <span aria-hidden="true">{' › '}</span>
+                <span className="visually-hidden">, </span>
+              </span>
+            ))}
             <Highlighted text={option.result.title} terms={terms} />
           </span>
         </span>

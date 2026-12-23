@@ -19,10 +19,9 @@ export const TYPE_LABELS: Readonly<Record<EntryType, TypeLabel>> = {
     plural: 'Situación por regiones',
     plainPlural: 'fichas de situación',
   },
-  varita: { singular: 'Varita', plural: 'Varitas', plainPlural: 'varitas' },
   oficio: { singular: 'Oficio', plural: 'Oficios', plainPlural: 'oficios' },
+  creador: { singular: 'Creador', plural: 'Creador', plainPlural: 'paletas del Creator' },
   comando: { singular: 'Comando', plural: 'Comandos', plainPlural: 'comandos' },
-  herramienta: { singular: 'Herramienta', plural: 'Herramientas', plainPlural: 'herramientas' },
   sesion: { singular: 'Sesión', plural: 'Diario de sesiones', plainPlural: 'sesiones' },
 };
 
@@ -33,10 +32,9 @@ export const TYPE_NAV_ORDER: readonly EntryType[] = [
   'zona',
   'lore',
   'cronica',
-  'varita',
   'oficio',
+  'creador',
   'comando',
-  'herramienta',
   'sesion',
 ];
 
